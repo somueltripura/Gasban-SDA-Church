@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট মণ্ডলী | Gasban Seventh-day Adventist Church</title>
+  <title>Gasban Seventh-day Adventist Church</title>
   
   <meta name="description" content="গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট চার্চের অফিসিয়াল ওয়েবসাইট। শান্ত ও প্রাকৃতিক পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, সাবাথ স্কুলের সময়সূচী, প্রার্থনার আবেদন এবং চার্চের কার্যক্রম।">
   <meta name="keywords" content="Gasban SDA Church, Seventh-day Adventist, সপ্তম দিনের অ্যাডভেন্টিস্ট চার্চ, গাছবান চার্চ, সাবাথ উপাসনা, প্রার্থনা, খাগড়াছড়ি চার্চ">
@@ -24,6 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -148,7 +149,38 @@
             </li>
           </ul>
         </div>
-        <a href="#ministries" class="nav-link" data-i18n="nav.ministries">কার্যক্রম ও সংঘ</a>
+        <div class="nav-dropdown">
+          <a href="#ministries" class="nav-link dropdown-toggle" data-i18n="nav.ministries">
+            কার্যক্রম ও সংঘ
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="#ministry-youth" class="dropdown-item" data-i18n="nav.ministries.youth">
+                যুব সংঘ
+              </a>
+            </li>
+            <li>
+              <a href="#ministry-women" class="dropdown-item" data-i18n="nav.ministries.women">
+                নারী সংঘ
+              </a>
+            </li>
+            <li>
+              <a href="#ministry-children" class="dropdown-item" data-i18n="nav.ministries.children">
+                শিশু বিভাগ/Sabbath School
+              </a>
+            </li>
+            <li>
+              <a href="#ministry-music" class="dropdown-item" data-i18n="nav.ministries.music">
+                সঙ্গীত ও কোরাস দল
+              </a>
+            </li>
+            <li>
+              <a href="#ministry-community" class="dropdown-item" data-i18n="nav.ministries.community">
+                সমাজসেবা ও স্বাস্থ্য বিভাগ
+              </a>
+            </li>
+          </ul>
+        </div>
         <a href="#live-stream" class="nav-link" data-i18n="nav.livestream">লাইভ স্ট্রিম</a>
         <a href="#gallery" class="nav-link" data-i18n="nav.gallery">গ্যালারি</a>
         <a href="#prayer" class="nav-link" data-i18n="nav.prayer">প্রার্থনার আবেদন</a>
@@ -283,7 +315,7 @@
               </span>
               <div class="verse-actions">
                 <button class="verse-btn" id="nextVerseBtn" title="অন্য আয়াত দেখুন" data-i18n="verse.next">
-                  🔄 নতুন আয়াত
+                  🔄 নতুন বাক্য
                 </button>
                 <button class="verse-btn" id="copyVerseBtn" title="আয়াত কপি করুন" data-i18n="verse.copy">
                   📋 কপি
@@ -523,7 +555,7 @@
 
         <div class="ministries-grid">
           <!-- Ministry 1: Youth -->
-          <article class="ministry-card">
+          <article class="ministry-card" id="ministry-youth">
             <div class="ministry-thumb">
               <img src="assets/images/youth-ministry.jpg" alt="যুব পরিচর্যা সংঘ" loading="lazy">
               <span class="ministry-badge">AY Ministry</span>
@@ -542,7 +574,7 @@
           </article>
 
           <!-- Ministry 2: Children -->
-          <article class="ministry-card">
+          <article class="ministry-card" id="ministry-children">
             <div class="ministry-thumb">
               <img src="assets/images/children-ministry.jpg" alt="শিশু ও কিশোর সাবাথ স্কুল" loading="lazy">
               <span class="ministry-badge">Children Ministry</span>
@@ -561,7 +593,7 @@
           </article>
 
           <!-- Ministry 3: Women's Ministry -->
-          <article class="ministry-card">
+          <article class="ministry-card" id="ministry-women">
             <div class="ministry-thumb">
               <img src="assets/images/sabbath-worship.jpg" alt="নারী সংঘ ও পারিবারিক পরিচর্যা" loading="lazy">
               <span class="ministry-badge">Women's Ministry</span>
@@ -599,7 +631,7 @@
           </article>
 
           <!-- Ministry 5: Health & Community Service -->
-          <article class="ministry-card">
+          <article class="ministry-card" id="ministry-community">
             <div class="ministry-thumb">
               <img src="assets/images/hero-church.jpg" alt="স্বাস্থ্য ও গ্রামীণ সমাজকল্যাণ" loading="lazy">
               <span class="ministry-badge">Health Ministry</span>
@@ -618,7 +650,7 @@
           </article>
 
           <!-- Ministry 6: Music & Choir -->
-          <article class="ministry-card">
+          <article class="ministry-card" id="ministry-music">
             <div class="ministry-thumb">
               <img src="assets/images/youth-ministry.jpg" alt="চার্চ গীত ও কোরাস দল" loading="lazy">
               <span class="ministry-badge">Choir & Music</span>
@@ -648,9 +680,9 @@
           <div class="section-tag" data-i18n="live.tag">
             <span>🔴</span> অনলাইন সম্প্রচার
           </div>
-          <h2 class="section-title" data-i18n="live.title">সাবাথ আরাধনার লাইভ স্ট্রিম ও খুতবা</h2>
+          <h2 class="section-title" data-i18n="live.title">সাবাথ আরাধনার লাইভ স্ট্রিম ও প্রভুর বাণী</h2>
           <p class="section-desc" data-i18n="live.desc">
-            যারা অসুস্থতা বা দূরত্বের কারণে চার্চে সশরীরে উপস্থিত হতে পারেন না, তারা অনলাইনেই আমাদের নিয়মিত সাবাথ সভা ও সঙ্গীতের সান্নিধ্য লাভ করতে পারেন:
+            যারা অসুস্থতা বা দূরত্বের কারণে চার্চে সশরীরে উপস্থিত হতে পারেন না, তারা অনলাইনেই আমাদের নিয়মিত সাবাথ সভা ও সঙ্গীতের সান্নিধ্য লাভ করতে পারেন:
           </p>
         </div>
 
@@ -671,7 +703,7 @@
             <!-- Video Playlist Sidebar -->
             <div class="player-playlist">
               <div class="playlist-header" data-i18n="live.playlist.header">
-                <span>📹</span> সাম্প্রতিক খুতবা ও সঙ্গীতমালা
+                <span>📹</span> সাম্প্রতিক প্রভুর বাণী ও সঙ্গীতমালা
               </div>
               <div class="playlist-items">
                 <div class="playlist-item active" data-title="ঈশ্বরের বিশ্রাম ও আত্মিক শান্তি" data-speaker="বক্তা: চার্চ পালক | সাবাথ প্রবচন" data-videoid="jfKfPfyJRdk">
@@ -685,7 +717,7 @@
                 <div class="playlist-item" data-title="যৌবনের দিনগুলোতে সৃষ্টিকর্তার স্মরণ" data-speaker="বক্তা: যুব পরিচর্যা সংঘ | AY প্রোগ্রাম" data-videoid="7wtfhZwyrcc">
                   <div class="playlist-item-icon">▶</div>
                   <div class="playlist-item-info">
-                    <h5>যৌবনের দিনে সৃষ্টিকর্তার স্মরণ</h5>
+                    <h5>যুবকদের দিনে সৃষ্টিকর্তার স্মরণ</h5>
                     <span>দৈর্ঘ্য: ৩৫ মিনিট • যুব সভা</span>
                   </div>
                 </div>
@@ -849,12 +881,12 @@
               <form id="prayerRequestForm" novalidate>
                 <div class="form-group">
                   <label for="prayerName" class="form-label" data-i18n="prayer.form.name.label">আপনার পূর্ণ নাম *</label>
-                  <input type="text" id="prayerName" name="prayerName" class="form-control" data-i18n-placeholder="prayer.form.name.ph" placeholder="যেমন: স্যামুয়েল ত্রিপুরা" required>
+                  <input type="text" id="prayerName" name="prayerName" class="form-control" data-i18n-placeholder="prayer.form.name.ph" placeholder="Enter Your Full Name" required>
                 </div>
 
                 <div class="form-group">
                   <label for="prayerPhone" class="form-label" data-i18n="prayer.form.phone.label">মোবাইল নম্বর বা ইমেইল (ঐচ্ছিক)</label>
-                  <input type="text" id="prayerPhone" name="prayerPhone" class="form-control" data-i18n-placeholder="prayer.form.phone.ph" placeholder="যোগাযোগের জন্য (যদি চান)">
+                  <input type="text" id="prayerPhone" name="prayerPhone" class="form-control" data-i18n-placeholder="prayer.form.phone.ph" placeholder="Contact Information (if applicable)">
                 </div>
 
                 <div class="form-group">
@@ -993,16 +1025,16 @@
             <h3 style="margin: 0;" data-i18n="brand.title">গাছবান এসডিএ চার্চ</h3>
           </div>
           <p data-i18n="footer.desc">
-            গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।
+            গাছবান ৭ দিনের অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।
           </p>
           <div class="footer-socials">
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" title="ফেসবুক পেজ" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link flex h-10 w-10 items-center justify-center rounded-full border border-transparent transition-all duration-200 hover:border-violet-400 hover:text-white hover:shadow-[0_0_14px_rgba(167,139,250,0.75)]" title="ফেসবুক পেজ" aria-label="Facebook">
                 <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="ইউটিউব চ্যানেল" aria-label="YouTube">
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link  flex h-10 w-10 items-center justify-center rounded-full border border-transparent transition-all duration-200 hover:border-violet-400 hover:text-white hover:shadow-[0_0_14px_rgba(167,139,250,0.75)]" title="Youtube" aria-label="YouTube" title="ইউটিউব চ্যানেল" aria-label="YouTube">
                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="ইন্সটাগ্রাম পেজ" aria-label="Instagram">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link  flex h-10 w-10 items-center justify-center rounded-full border border-transparent transition-all duration-200 hover:border-violet-400 hover:text-white hover:shadow-[0_0_14px_rgba(167,139,250,0.75)]" title="ইন্সটাগ্রাম পেজ" aria-label="Instagram">
                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
           </div>
@@ -1011,13 +1043,13 @@
         <!-- Quick Links -->
         <div class="footer-col">
           <h4 data-i18n="footer.links.title">প্রয়োজনীয় লিংক</h4>
-          <ul class="footer-links">
-            <li><a href="#home" data-i18n="nav.home">হোম</a></li>
-            <li><a href="#about" data-i18n="footer.links.about">আমাদের সম্পর্কে</a></li>
-            <li><a href="#worship" data-i18n="nav.worship">উপাসনার সময়সূচী</a></li>
-            <li><a href="#ministries" data-i18n="nav.ministries">কার্যক্রম ও সংঘসমূহ</a></li>
-            <li><a href="#gallery" data-i18n="nav.gallery">ফটো ও ভিডিও গ্যালারি</a></li>
-            <li><a href="#prayer" data-i18n="nav.prayer">প্রার্থনার আবেদন</a></li>
+          <ul class="space-y-2">
+            <li><a href="#home" class="hover:text-yellow-400 transition-all duration-200" data-i18n="nav.home">হোম</a></li>
+            <li><a href="#about" class="hover:text-yellow-400 transition-all duration-200" data-i18n="footer.links.about">আমাদের সম্পর্কে</a></li>
+            <li><a href="#worship" class="hover:text-yellow-400 transition-all duration-200" data-i18n="nav.worship">উপাসনার সময়সূচী</a></li>
+            <li><a href="#ministries" class="hover:text-yellow-400 transition-all duration-200" data-i18n="nav.ministries">কার্যক্রম ও সংঘসমূহ</a></li>
+            <li><a href="#gallery" class="hover:text-yellow-400 transition-all duration-200" data-i18n="nav.gallery">ফটো ও ভিডিও গ্যালারি</a></li>
+            <li><a href="#prayer" class="hover:text-yellow-400 transition-all duration-200" data-i18n="nav.prayer">প্রার্থনার আবেদন</a></li>
           </ul>
         </div>
 
@@ -1055,19 +1087,14 @@
       <!-- Footer Bottom Copyright & Note -->
       <div class="footer-bottom">
         <div data-i18n="footer.copy">
-          © ২০২৬ গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট মণ্ডলী (Gasban SDA Church). সর্বস্বত্ব সংরক্ষিত।
+          © 2026 Gasban Seventh-day Adventist Church | All rights reserved | Design & Development: <a href="https://www.facebook.com/somuel22" target="_blank">Code by Somu</a>.
         </div>
         <div data-i18n="footer.motto">
-          পবিত্র সাবাথ পালন করুন • ঈশ্বরের আশিস আপনার সাথে থাকুক
+          পবিত্র সাবাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক
         </div>
       </div>
     </div>
   </footer>
-
-  <!-- Back to top button -->
-  <button class="back-to-top" id="backToTopBtn" aria-label="উপরে যান" title="পৃষ্ঠার শীর্ষে ফিরে যান">
-    ↑
-  </button>
 
   <!-- Main JavaScript -->
   <script src="assets/js/main.js"></script>
