@@ -13,9 +13,7 @@ let currentVerseIndex = 0;
    ========================================================================== */
 const I18N_DICTIONARY = {
   bn: {
-    // Notice & Utility
-    "notice.badge": "বিশেষ নোটিশ",
-    "notice.text": "🔔 আগামী সাবাথ (শনিবার) সকাল ৯:৩০ টায় বিশেষ সাবাথ স্কুল এবং বেলা ১১:০০ টায় প্রধান আরাধনা ও সহভাগিতা অনুষ্ঠিত হবে। সবাইকে সাদর আমন্ত্রণ!",
+    // Utility Toolbar
     "util.location": "📍 গাছবান, খাগড়াছড়ি সদর",
     "util.phone": "📞 +৮৮০ ১৭০০-০০০০০০",
     "theme.dark": "🌙 <span>ডার্ক মোড</span>",
@@ -50,8 +48,8 @@ const I18N_DICTIONARY = {
 
     // Hero Section
     "hero.pill": "✨ সপ্তম দিনের সাবাথ বিশ্রামবারে আপনার আগমন শুভ হোক",
-    "hero.title": "ঈশ্বরের ভালোবাসায় যুক্ত, <span>বিশ্বাসে ও আশায় অবিচল</span>",
-    "hero.subtitle": "গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট মণ্ডলী—শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, পবিত্র শাস্ত্র অধ্যয়ন এবং খ্রিস্টীয় ভ্রাতৃত্বের এক পবিত্র মিলনমেলা।",
+    "hero.title": "ঈশ্বরের ভালোবাসায় যুক্ত, <span>বিশ্বাসে ও আশায় অটল থাকুন</span>",
+    "hero.subtitle": "গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী - শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, পবিত্র শাস্ত্র অধ্যয়ন এবং খ্রিস্টীয় ভ্রাতৃত্বের এক পবিত্র মিলনক্ষেত্র।",
     "hero.cta.worship": "<span>🕒</span> উপাসনার সময়সূচী",
     "hero.cta.live": "<span>📺</span> অনলাইন সভা ও লাইভ",
     "hero.cta.prayer": "<span>🕊️</span> প্রার্থনা অনুরোধ পাঠান",
@@ -62,9 +60,9 @@ const I18N_DICTIONARY = {
     "hero.badge3.title": "সাবাথ বিশ্রামবার",
     "hero.badge3.desc": "সৃষ্টিকর্তার পবিত্র বিশ্রামে মিলন",
 
-    // Banner Bottom Buttons
-    "banner.btn.prayer": "<span>🙏</span> প্রার্থনার অনুরোধ",
-    "banner.btn.worship": "<span>🕒</span> উপাসনার সময়সূচী",
+    // Special Notice Bar
+    "notice.title": "বিশেষ নোটিশ",
+    "notice.text": "✝️ গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চে আপনাকে স্বাগতম! &nbsp;&nbsp;•&nbsp;&nbsp; 🕊️ প্রতি শনিবার সকাল ৯:১৫ মিনিটে শাবার স্কুল এবং সকাল ১০:৩০ মিনিটে প্রধান আরাধনা অনুষ্ঠিত হয়। &nbsp;&nbsp;•&nbsp;&nbsp; 📖 পবিত্র সাবাথ পালন করুন এবং ঈশ্বরের অনুগ্রহে ধন্য হোন। &nbsp;&nbsp;•&nbsp;&nbsp; 🙏 যেকোনো প্রার্থনার আবেদনের জন্য আমাদের প্রার্থনা অনুরোধ ফর্মে যোগাযোগ করুন।",
 
     // Sabbath Countdown & Daily Verse
     "countdown.title": "<span>⏳</span> পরবর্তী সাবাথ উপাসনা শুরু হতে বাকি",
@@ -80,8 +78,8 @@ const I18N_DICTIONARY = {
 
     // Worship Services Section
     "worship.tag": "<span>⛪</span> উপাসনা ও আরাধনা",
-    "worship.title": "পবিত্র সাবাথ ও সাপ্তাহিক উপাসনার সময়সূচী",
-    "worship.desc": "সপ্তম দিনের সাবাথ বিশ্রামবারে ঈশ্বর আমাদের আমন্ত্রণ জানিয়েছেন তাঁর পবিত্র উপস্থিতিতে মিলিত হতে। আমাদের নিয়মিত আরাধনার সময়গুলো নিচে দেওয়া হলো:",
+    "worship.title": "পবিত্র সাব্বাথ ও সাপ্তাহিক উপাসনার সময়সূচী",
+    "worship.desc": "সপ্তম দিনের সাব্বাথ বিশ্রামবারে ঈশ্বর আমাদের আমন্ত্রণ জানিয়েছেন তাঁর পবিত্র উপস্থিতিতে মিলিত হতে। আমাদের নিয়মিত আরাধনার সময়গুলো নিচে দেওয়া হলো:",
     "worship.card1.time": "<span>🕒</span> প্রতি শনিবার | সকাল ৯:৩০ - ১০:৪৫",
     "worship.card1.title": "সাবাথ স্কুল (Sabbath School)",
     "worship.card1.desc": "সমবেত স্তুতিগান, মিশন সংবাদ ও ছোট ছোট দলে বিভক্ত হয়ে প্রাণবন্ত বাইবেল আলোচনা ও পর্যালোচনা। শিশু থেকে বৃদ্ধ—সবার জন্য পৃথক ক্লাস রয়েছে।",
@@ -103,7 +101,7 @@ const I18N_DICTIONARY = {
     "about.exp.text": "বছরের বেশি সময় ধরে<br>খ্রিস্টের সুসমাচার প্রচার",
     "about.tag": "<span>🌱</span> আমাদের পরিচয় ও পথচলা",
     "about.title": "গ্রামের শান্ত পরিবেশে ঈশ্বরের ভালোবাসা ও শান্তির বার্তা",
-    "about.p1": "গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট (SDA) মণ্ডলী খাগড়াছড়ির সবুজ শ্যামল পাহাড়ের কোলে অবস্থিত একটি স্নেহময় খ্রিস্টীয় পরিবার। গ্রাম ও আশপাশের মানুষের মাঝে খ্রিস্টের নিঃশর্ত ভালোবাসা, মুক্তি এবং দ্বিতীয় আগমনের আনন্দময় আশা পৌঁছে দিতে আমরা অবিরাম কাজ করে যাচ্ছি।",
+    "about.p1": "গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট (SDA) মণ্ডলী খাগড়াছড়ির সবুজ শ্যামল পাহাড়ের কোলে অবস্থিত একটি স্নেহময় খ্রিস্টীয় পরিবার। গ্রাম ও আশপাশের মানুষের মাঝে খ্রিস্টের নিঃশর্ত ভালোবাসা, মুক্তি এবং দ্বিতীয় আগমনের আনন্দময় আশা পৌঁছে দিতে আমরা অবিরাম কাজ করে যাচ্ছি।",
     "about.p2": "আমরা বিশ্বাস করি পবিত্র বাইবেল ঈশ্বরের প্রেরিত অভ্রান্ত বাক্য, এবং যীশু খ্রিস্টের আত্মত্যাগের মাধ্যমেই মানুষ পরিত্রাণ লাভ করে। সপ্তম দিনের বিশ্রামবার (শনিবার) ঈশ্বরের সৃষ্টি ও মুক্তির এক পবিত্র স্মারক যা আমরা ভক্তি সহকারে পালন করি।",
     "about.pillar1.title": "পবিত্র শাস্ত্র কেন্দ্রিক জীবন",
     "about.pillar1.desc": "বাইবেলের সত্য ও শিক্ষার পূর্ণ অনুগামী",
@@ -152,7 +150,7 @@ const I18N_DICTIONARY = {
 
     // Live Stream Section
     "live.tag": "<span>🔴</span> অনলাইন সম্প্রচার",
-    "live.title": "সাবাথ আরাধনার লাইভ স্ট্রিম ও প্রভুর বাণী",
+    "live.title": "সাব্বাথ আরাধনার লাইভ স্ট্রিম ও প্রভুর বাণী",
     "live.desc": "যারা অসুস্থতা বা দূরত্বের কারণে চার্চে সশরীরে উপস্থিত হতে পারেন না, তারা অনলাইনেই আমাদের নিয়মিত সাবাথ সভা ও সঙ্গীতের সান্নিধ্য লাভ করতে পারেন:",
     "live.video.title": "সাবাথ সকালের প্রধান আরাধনা ও বাক্য প্রচার",
     "live.video.speaker": "বক্তা: চার্চ পালক | গাছবান মণ্ডলী",
@@ -198,7 +196,7 @@ const I18N_DICTIONARY = {
     // Contact Section
     "contact.tag": "<span>📍</span> আমাদের অবস্থান",
     "contact.title": "চার্চের ঠিকানা ও যোগাযোগের মাধ্যম",
-    "contact.desc": "গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট চার্চে আপনাকে সাদর আমন্ত্রণ। যেকোনো প্রশ্ন বা তথ্যের জন্য আমাদের সাথে যোগাযোগ করতে পারেন:",
+    "contact.desc": "গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চে আপনাকে সাদর আমন্ত্রণ। যেকোনো প্রশ্ন বা তথ্যের জন্য আমাদের সাথে যোগাযোগ করতে পারেন:",
     "contact.card1.title": "চার্চের সঠিক অবস্থান",
     "contact.card1.desc": "গাছবান, খাগড়াছড়ি সদর উপজেলা,<br>খাগড়াছড়ি পার্বত্য জেলা, বাংলাদেশ।",
     "contact.card2.title": "সরাসরি ফোন করুন",
@@ -208,12 +206,12 @@ const I18N_DICTIONARY = {
     "contact.card4.desc": "শনিবার: সকাল ৯:০০ - বিকাল ৫:৩০<br>বুধবার: বিকাল ৫:০০ - রাত ৮:০০",
     "contact.form.title": "বার্তা বা মতামত জানান",
     "contact.form.name.ph": "আপনার নাম",
-    "contact.form.msg.ph": "আপনার বার্তা বা প্রশ্ন...",
+    "contact.form.msg.ph": "আপনার বার্তা বা প্রশ্ন...", 
     "contact.form.submit": "বার্তা পাঠান ✉️",
 
     // Footer
-    "footer.desc": "গাছবান ৭ দিনের অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।",
-    "footer.links.title": "প্রয়োজনীয় লিংক",
+    "footer.desc": "গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।",
+    "footer.links.title": "প্রয়োজনীয় লিংক",
     "footer.links.about": "আমাদের সম্পর্কে",
     "footer.hours.title": "উপাসনার সময়",
     "footer.hours.card1": "<strong>সাবাথ স্কুল:</strong> শনিবার সকাল ৯:৩০",
@@ -228,7 +226,7 @@ const I18N_DICTIONARY = {
 
     // Toast & Alerts
     "toast.verseCopied": "বাইবেল বাণীটি সফলভাবে কপি হয়েছে!",
-    "toast.verseCopyFail": "আয়াত কপি করা সম্ভব হয়নি।",
+    "toast.verseCopyFail": "পদ কপি করা সম্ভব হয়নি।",
     "toast.prayerRequired": "অনুগ্রহ করে আপনার নাম এবং প্রার্থনার বিবরণ লিখুন।",
     "toast.prayerSuccess": "ধন্যবাদ! আপনার প্রার্থনার আবেদনটি গৃহীত হয়েছে। আমরা আপনার জন্য উপবাস ও প্রার্থনা করব।",
     "toast.contactRequired": "অনুগ্রহ করে নাম এবং বার্তা পূরণ করুন।",
@@ -236,9 +234,7 @@ const I18N_DICTIONARY = {
   },
 
   en: {
-    // Notice & Utility
-    "notice.badge": "ANNOUNCEMENT",
-    "notice.text": "🔔 Next Sabbath (Saturday) Special Sabbath School at 9:30 AM & Divine Service at 11:00 AM. Everyone is warmly welcome!",
+    // Utility Toolbar
     "util.location": "📍 Gasban, Khagrachhari Sadar",
     "util.phone": "📞 +880 1700-000000",
     "theme.dark": "🌙 <span>Dark Mode</span>",
@@ -285,9 +281,9 @@ const I18N_DICTIONARY = {
     "hero.badge3.title": "Holy Sabbath",
     "hero.badge3.desc": "Rest & communion in the Creator",
 
-    // Banner Bottom Buttons
-    "banner.btn.prayer": "<span>🙏</span> Prayer Request",
-    "banner.btn.worship": "<span>🕒</span> Worship Schedule",
+    // Special Notice Bar
+    "notice.title": "Special Notice",
+    "notice.text": "✝️ Welcome to Gasban Seventh-day Adventist Church! &nbsp;&nbsp;•&nbsp;&nbsp; 🕊️ Sabbath School every Saturday at 9:15 AM & Divine Service at 10:30 AM. &nbsp;&nbsp;•&nbsp;&nbsp; 📖 Keep the Sabbath holy and blessed in the grace of the Lord. &nbsp;&nbsp;•&nbsp;&nbsp; 🙏 For any prayer requests, please feel free to reach out via our prayer request form.",
 
     // Sabbath Countdown & Daily Verse
     "countdown.title": "<span>⏳</span> Time Until Next Sabbath Worship",

@@ -21,7 +21,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,21 +29,6 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-  <!-- ========================================================================
-       ১. শীর্ষ নোটিশ বোর্ড / অ্যানাউন্সমেন্ট বার (Notice Board / Announcement Bar)
-       ======================================================================== -->
-  <aside class="announcement-bar" id="announcementBar" role="alert">
-    <div class="container announcement-inner">
-      <div class="announcement-content">
-        <span class="announcement-badge" data-i18n="notice.badge">বিশেষ নোটিশ</span>
-        <p class="announcement-text" data-i18n="notice.text">
-          🔔 আগামী সাবাথ (শনিবার) সকাল ৯:৩০ টায় বিশেষ সাবাথ স্কুল এবং বেলা ১১:০০ টায় প্রধান আরাধনা ও সহভাগিতা অনুষ্ঠিত হবে। সবাইকে সাদর আমন্ত্রণ!
-        </p>
-      </div>
-      <button class="announcement-close" id="announcementClose" aria-label="বিজ্ঞপ্তি বন্ধ করুন" title="বিজ্ঞপ্তি বন্ধ করুন">✕</button>
-    </div>
-  </aside>
 
   <!-- ========================================================================
        অ্যাক্সেসিবিলিটি ও কন্টাক্ট ইউটিলিটি বার (Utility Toolbar & Language Switcher)
@@ -204,14 +189,14 @@
         <div class="hero-content">
           <div class="hero-pill">
             <span class="hero-pill-icon">✨</span>
-            <span data-i18n="hero.pill">সপ্তম দিনের সাবাথ বিশ্রামবারে আপনার আগমন শুভ হোক</span>
+            <span data-i18n="hero.pill">সপ্তম দিনের সাব্বাথ বিশ্রামবারে আপনার আগমন শুভ হোক</span>
           </div>
           <h2 class="hero-title" data-i18n="hero.title">
             ঈশ্বরের ভালোবাসায় যুক্ত,
-            <span>বিশ্বাসে ও আশায় অবিচল</span>
+            <span>বিশ্বাসে ও আশায় অটল থাকুন</span>
           </h2>
           <p class="hero-subtitle" data-i18n="hero.subtitle">
-            গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট মণ্ডলী—শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, পবিত্র শাস্ত্র অধ্যয়ন এবং খ্রিস্টীয় ভ্রাতৃত্বের এক পবিত্র মিলনমেলা।
+            গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী—শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, পবিত্র শাস্ত্র অধ্যয়ন এবং খ্রিস্টীয় ভ্রাতৃত্বের এক পবিত্র মিলনমেলা।
           </p>
 
           <div class="hero-cta-group">
@@ -244,7 +229,7 @@
             <div class="hero-badge-item">
               <div class="hero-badge-icon">🕊️</div>
               <div class="hero-badge-text">
-                <strong data-i18n="hero.badge3.title">সাবাথ বিশ্রামবার</strong>
+                <strong data-i18n="hero.badge3.title">সাব্বাথ বিশ্রামবার</strong>
                 <span data-i18n="hero.badge3.desc">সৃষ্টিকর্তার পবিত্র বিশ্রামে মিলন</span>
               </div>
             </div>
@@ -254,17 +239,20 @@
     </section>
 
     <!-- ======================================================================
-         ব্যানার ইমেজের নিচে অ্যাকশন বাটনসমূহ (Buttons Below Banner Image)
+         ব্যানার ইমেজের নিচে বিশেষ নোটিশ বার (Special Notice / Announcement Ticker)
          ====================================================================== -->
-    <div class="banner-bottom-bar">
+    <div class="banner-notice-bar">
       <div class="container">
-        <div class="banner-bottom-actions">
-          <a href="#prayer" class="btn btn-gold banner-action-btn" data-i18n="banner.btn.prayer">
-            <span>🙏</span> প্রার্থনার অনুরোধ
-          </a>
-          <a href="#worship" class="btn btn-outline banner-action-btn" data-i18n="banner.btn.worship">
-            <span>🕒</span> উপাসনার সময়সূচী
-          </a>
+        <div class="notice-box hover:border-gold hover:shadow-lg transition-all duration-300">
+          <div class="notice-label">
+            <span class="notice-icon">📢</span>
+            <span class="notice-badge-text" data-i18n="notice.title">বিশেষ নোটিশ</span>
+          </div>
+          <div class="notice-marquee-wrapper">
+            <div class="notice-marquee-content" data-i18n="notice.text">
+              ✝️ গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চে আপনাকে স্বাগতম! &nbsp;&nbsp;•&nbsp;&nbsp; 🕊️ প্রতি শনিবার সকাল ৯:১৫ মিনিটে শাবার স্কুল এবং সকাল ১০:৩০ মিনিটে প্রধান আরাধনা অনুষ্ঠিত হয়। &nbsp;&nbsp;•&nbsp;&nbsp; 📖 পবিত্র সাবাথ পালন করুন এবং ঈশ্বরের অনুগ্রহে ধন্য হোন। &nbsp;&nbsp;•&nbsp;&nbsp; 🙏 যেকোনো প্রার্থনার আবেদনের জন্য আমাদের প্রার্থনা অনুরোধ ফর্মে যোগাযোগ করুন।
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -282,7 +270,7 @@
               <span class="card-title-sm" data-i18n="countdown.title">
                 <span>⏳</span> পরবর্তী সাবাথ উপাসনা শুরু হতে বাকি
               </span>
-              <span class="mini-tag" data-i18n="countdown.badge">শনিবার ৯:৩০ AM</span>
+              <span class="mini-tag px-4 py-2 border rounded-lg text-center" data-i18n="countdown.badge">শনিবার ৯:৩০ AM</span>
             </div>
             <div class="sabbath-timer" aria-live="polite">
               <div class="timer-box">
@@ -388,7 +376,7 @@
               <span>🕒</span> প্রতি শনিবার | বিকাল ৩:৩০ - ৫:০০
             </div>
             <h3 data-i18n="worship.card3.title">যুব সংঘ সভা (AY Ministry)</h3>
-            <p data-i18n="worship.card3.desc">
+            <p class="text-justify" data-i18n="worship.card3.desc">
               তরুণ-তরুণীদের উদ্যোগে আয়োজিত বিশেষ সঙ্গীতানুষ্ঠান, শাস্ত্রীয় কুইজ প্রতিযোগিতা, যুব বিতর্ক এবং খ্রিস্টীয় জীবন বিষয়ক মুক্ত আলোচনা।
             </p>
             <div class="schedule-footer" data-i18n="worship.card3.loc">
@@ -403,7 +391,7 @@
               <span>🕒</span> প্রতি বুধবার | সন্ধ্যা ৭:০০ - ৮:০০
             </div>
             <h3 data-i18n="worship.card4.title">পারিবারিক প্রার্থনা সভা (Midweek Prayer)</h3>
-            <p data-i18n="worship.card4.desc">
+            <p class="text-justify" data-i18n="worship.card4.desc">
               সপ্তাহের কাজের ব্যস্ততার মাঝে একত্রিত হয়ে পারিবারিক শান্তি, অসুস্থদের আরোগ্য এবং মণ্ডলীর আত্মিক বৃদ্ধির জন্য নিবেদিত প্রার্থনা সভা।
             </p>
             <div class="schedule-footer" data-i18n="worship.card4.loc">
@@ -435,11 +423,11 @@
               <span>🌱</span> আমাদের পরিচয় ও পথচলা
             </div>
             <h2 data-i18n="about.title">গ্রামের শান্ত পরিবেশে ঈশ্বরের ভালোবাসা ও শান্তির বার্তা</h2>
-            <p data-i18n="about.p1" id="about-mission">
+            <p class="text-justify" data-i18n="about.p1" id="about-mission">
               গাছবান সপ্তম দিনের অ্যাডভেন্টিস্ট (SDA) মণ্ডলী খাগড়াছড়ির সবুজ শ্যামল পাহাড়ের কোলে অবস্থিত একটি স্নেহময় খ্রিস্টীয় পরিবার। গ্রাম ও আশপাশের মানুষের মাঝে খ্রিস্টের নিঃশর্ত ভালোবাসা, মুক্তি এবং দ্বিতীয় আগমনের আনন্দময় আশা পৌঁছে দিতে আমরা অবিরাম কাজ করে যাচ্ছি।
             </p>
-            <p data-i18n="about.p2">
-              আমরা বিশ্বাস করি পবিত্র বাইবেল ঈশ্বরের প্রেরিত অভ্রান্ত বাক্য, এবং যীশু খ্রিস্টের আত্মত্যাগের মাধ্যমেই মানুষ পরিত্রাণ লাভ করে। সপ্তম দিনের বিশ্রামবার (শনিবার) ঈশ্বরের সৃষ্টি ও মুক্তির এক পবিত্র স্মারক যা আমরা ভক্তি সহকারে পালন করি।
+            <p class="text-justify" data-i18n="about.p2">
+              আমরা বিশ্বাস করি পবিত্র বাইবেল ঈশ্বরের প্রেরিত অভ্রান্ত বাক্য, এবং যীশু খ্রিস্টের আত্মত্যাগের মাধ্যমেই মানুষ পরিত্রাণ লাভ করে। সপ্তম দিনের বিশ্রামবার (শনিবার) ঈশ্বরের সৃষ্টি ও মুক্তির এক পবিত্র স্মারক या आमरा भक्ति सहकारे पालन करते हैं।
             </p>
 
             <div class="about-pillars" id="about-beliefs">
@@ -562,7 +550,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min1.title">যুব পরিচর্যা সংঘ (Adventist Youth)</h3>
-              <p data-i18n="min1.desc">
+              <p class="text-justify" data-i18n="min1.desc">
                 গ্রামের তরুণ প্রজন্মকে আত্মিক, শারীরিক ও মানসিকভাবে শক্তিশালী করতে নিয়মিত ক্যাম্পিং, বাইবেল কুইজ, নেতৃত্ব প্রশিক্ষণ ও সমাজসেবা প্রকল্প পরিচালনা করে।
               </p>
               <div class="ministry-highlights">
@@ -581,7 +569,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min2.title">শিশু ও কিশোর বিভাগ</h3>
-              <p data-i18n="min2.desc">
+              <p class="text-justify" data-i18n="min2.desc">
                 ছোট ছোট সোনামণিদের গল্প, ছবি আঁকা, স্মৃতিপদ মুখস্থ এবং সুমধুর গানের মাধ্যমে যীশুর অপার ভালোবাসার সাথে পরিচয় করিয়ে দেওয়ার এক আনন্দময় পরিবেশ।
               </p>
               <div class="ministry-highlights">
@@ -600,7 +588,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min3.title">নারী সংঘ ও মাতৃত্ব পরিচর্যা</h3>
-              <p data-i18n="min3.desc">
+              <p class="text-justify" data-i18n="min3.desc">
                 মণ্ডলীর মা ও বোনদের একত্রিত হয়ে প্রার্থনা, পারিবারিক সৌহার্দ্য রক্ষা, শিশুদের স্বাস্থ্যকর লালন-পালন ও গৃহস্থালি দক্ষতা উন্নয়নে সহায়তা প্রদান।
               </p>
               <div class="ministry-highlights">
@@ -619,7 +607,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min4.title">বাপ্তিস্ম ও সুসমাচার প্রচার</h3>
-              <p data-i18n="min4.desc">
+              <p class="text-justify" data-i18n="min4.desc">
                 খ্রিস্টে নতুন জীবনের প্রতিজ্ঞায় আগ্রহী ভাই-বোনদের জন্য শাস্ত্রীয় বাপ্তিস্ম ক্লাসের আয়োজন এবং প্রকৃতির স্নিগ্ধ জলে পবিত্র নিমজ্জন বাপ্তিস্ম পরিচালনা।
               </p>
               <div class="ministry-highlights">
@@ -638,7 +626,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min5.title">স্বাস্থ্য ও গ্রামীণ সমাজসেবা</h3>
-              <p data-i18n="min5.desc">
+              <p class="text-justify" data-i18n="min5.desc">
                 অ্যাডভেন্টিস্ট স্বাস্থ্য বার্তা (NEWSTART) প্রচার, বিনামূল্যে প্রাথমিক চিকিৎসা পরামর্শ, সচেতনতা ক্যাম্প এবং দুর্যোগে ক্ষতিগ্রস্ত পরিবারের পাশে দাঁড়ানো।
               </p>
               <div class="ministry-highlights">
@@ -657,7 +645,7 @@
             </div>
             <div class="ministry-body">
               <h3 data-i18n="min6.title">কোরাস দল ও সঙ্গীত পরিচর্যা</h3>
-              <p data-i18n="min6.desc">
+              <p class="text-justify" data-i18n="min6.desc">
                 সাবাথ সকাল ও বিশেষ উৎসবগুলোতে ঈশ্বরের মহিমা কীর্তনে সুমধুর সমবেত সঙ্গীত পরিবেশন এবং বাদ্যযন্ত্রে তরুণদের প্রশিক্ষণ প্রদান।
               </p>
               <div class="ministry-highlights">
@@ -856,8 +844,8 @@
               <div class="section-tag" data-i18n="prayer.tag">
                 <span>🕊️</span> আমরা আপনার জন্য প্রার্থনা করতে চাই
               </div>
-              <h2 data-i18n="prayer.title">আপনার ভার প্রভুর চরণে সমর্পণ করুন</h2>
-              <p data-i18n="prayer.desc">
+              <h2 class="px-4" data-i18n="prayer.title">আপনার ভার প্রভুর চরণে সমর্পণ করুন</h2>
+              <p class="px-4 text-justify" data-i18n="prayer.desc">
                 আপনি বা আপনার পরিবারের কোনো সদস্য কি শারীরিক অসুস্থতা, মানসিক দুশ্চিন্তা বা কঠিন পরীক্ষার মধ্য দিয়ে যাচ্ছেন? গাছবান চার্চের প্রার্থনা দল নিয়মিতভাবে উপবাস ও একাগ্র প্রার্থনায় অংশ নেয়। আমাদের সাথে আপনার প্রার্থনার অনুরোধ নিঃসঙ্কোচে জানান।
               </p>
 
@@ -868,7 +856,7 @@
                 <span data-i18n="prayer.verse.ref">— ফিলিপীয় ৪:৬</span>
               </div>
 
-              <div style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="prayer.confidential.note">
+              <div class="px-4 text-justify" style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="prayer.confidential.note">
                 🔒 <strong>গোপনীয়তার নিশ্চয়তা:</strong> আপনি যদি চান, আপনার প্রার্থনার বিষয়টি সম্পূর্ণ গোপন রেখে শুধুমাত্র চার্চের পালক ও প্রার্থনা দলের মাঝে সীমিত রাখা হবে।
               </div>
             </div>
@@ -1021,10 +1009,10 @@
         <!-- Brand Info -->
         <div class="footer-brand">
           <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
-            <div class="brand-emblem" style="width: 38px; height: 38px; font-size: 1.2rem;">✝</div>
+            <div class="brand-emblem hover:border-violet-400 hover:bg-slate-900 cursor-pointer hover:shadow-lg transition-all duration-300" style="width: 38px; height: 38px; font-size: 1.2rem;">✝</div>
             <h3 style="margin: 0;" data-i18n="brand.title">গাছবান এসডিএ চার্চ</h3>
           </div>
-          <p data-i18n="footer.desc">
+          <p class="text-justify" data-i18n="footer.desc">
             গাছবান ৭ দিনের অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।
           </p>
           <div class="footer-socials">
@@ -1098,5 +1086,6 @@
 
   <!-- Main JavaScript -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/tailwind.config.js"></script>
 </body>
 </html>
