@@ -43,8 +43,15 @@ const I18N_DICTIONARY = {
     "nav.ministries.community": "সমাজসেবা ও স্বাস্থ্য বিভাগ",
     "nav.livestream": "লাইভ স্ট্রিম",
     "nav.gallery": "গ্যালারি",
+    "nav.gallery.photo": "ফটো গ্যালারি",
+    "nav.gallery.video": "ভিডিও গ্যালারি",
+    "nav.gallery.events": "Special Events & Christmas",
+    "nav.gallery.baptism": "Baptism Moments",
     "nav.prayer": "প্রার্থনার আবেদন",
     "nav.contact": "যোগাযোগ",
+    "nav.contact.leadership": "নেতৃবৃন্দের সাথে যোগাযোগ",
+    "nav.contact.location": "চার্চের ঠিকানা ও ম্যাপ",
+    "nav.contact.social": "সোশ্যাল মিডিয়া পেজ",
 
     // Hero Section
     "hero.pill": "✨ ৭ দিনের সাব্বাথ বিশ্রামবারে আপনার আগমন শুভ হোক",
@@ -264,8 +271,15 @@ const I18N_DICTIONARY = {
     "nav.ministries.community": "Community Service & Health",
     "nav.livestream": "Live Stream",
     "nav.gallery": "Gallery",
+    "nav.gallery.photo": "Photo Gallery",
+    "nav.gallery.video": "Video Gallery",
+    "nav.gallery.events": "Special Events & Christmas",
+    "nav.gallery.baptism": "Baptism Moments",
     "nav.prayer": "Prayer Request",
     "nav.contact": "Contact",
+    "nav.contact.leadership": "Contact Leadership",
+    "nav.contact.location": "Church Address & Map",
+    "nav.contact.social": "Social Media Pages",
 
     // Hero Section
     "hero.pill": "✨ Blessed Sabbath! Welcome to our Seventh-day Adventist Church",

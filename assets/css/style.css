@@ -464,6 +464,11 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0);
 }
 
+.nav-dropdown:last-child .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
 /* Dropdown Menu Items with background hover effect */
 .dropdown-item {
   display: flex;
