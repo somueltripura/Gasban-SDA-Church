@@ -214,7 +214,7 @@ const I18N_DICTIONARY = {
     "footer.links.title": "প্রয়োজনীয় লিংক",
     "footer.links.about": "আমাদের সম্পর্কে",
     "footer.hours.title": "উপাসনার সময়",
-    "footer.hours.card1": "<strong>সাবাথ স্কুল:</strong> শনিবার সকাল ৯:৩০",
+    "footer.hours.card1": "<strong>সাব্বাথ স্কুল:</strong> শনিবার সকাল ৯:৩০",
     "footer.hours.card2": "<strong>প্রধান আরাধনা:</strong> শনিবার সকাল ১১:০০",
     "footer.hours.card3": "<strong>যুব সংঘ (AY):</strong> শনিবার বিকাল ৩:৩০",
     "footer.hours.card4": "<strong>পারিবারিক প্রার্থনা:</strong> বুধবার সন্ধ্যা ৭:০০",
@@ -222,7 +222,7 @@ const I18N_DICTIONARY = {
     "footer.beliefs.quote": "“যাঁহারা ঈশ্বরের আজ্ঞা ও যীশুর বিশ্বাস পালন করে, তাহাদের ধৈর্য্য এই স্থানে।”<br><span style=\"color: #F1C965; font-size: 0.8rem;\">— প্রকাশিত বাক্য ১৪:১২</span>",
     "footer.beliefs.sub": "Seventh-day Adventist World Church এর অংশ হিসেবে আমরা সমগ্র বিশ্বে সুসমাচার প্রচারের সহযাত্রী।",
     "footer.copy": "© 2026 Gasban SDA Church. Design & Development: <a href=\"https://www.facebook.com/somuel22\" target=\"_blank\">Code by Somu</a>.",
-    "footer.motto": "পবিত্র সাবাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক",
+    "footer.motto": "পবিত্র সাব্বাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক",
 
     // Toast & Alerts
     "toast.verseCopied": "বাইবেল বাণীটি সফলভাবে কপি হয়েছে!",
