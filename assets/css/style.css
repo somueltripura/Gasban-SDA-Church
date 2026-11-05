@@ -418,7 +418,8 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1;
 }
 
-.nav-dropdown:hover .dropdown-arrow {
+.nav-dropdown:hover .dropdown-arrow,
+.nav-dropdown.open .dropdown-arrow {
   transform: rotate(180deg);
 }
 
@@ -2065,8 +2066,6 @@ textarea.form-control {
 
   .dropdown-menu {
     position: static;
-    opacity: 1;
-    visibility: visible;
     transform: none;
     box-shadow: none;
     border: none;
@@ -2076,6 +2075,12 @@ textarea.form-control {
     padding: 0;
     background: transparent;
     min-width: 100%;
+  }
+
+  .nav-dropdown.open .dropdown-menu:not(.hidden) {
+    display: block;
+    opacity: 1;
+    visibility: visible;
   }
 
   .dropdown-item {

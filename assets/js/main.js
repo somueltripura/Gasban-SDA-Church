@@ -47,7 +47,7 @@ const I18N_DICTIONARY = {
     "nav.contact": "যোগাযোগ",
 
     // Hero Section
-    "hero.pill": "✨ সপ্তম দিনের সাবাথ বিশ্রামবারে আপনার আগমন শুভ হোক",
+    "hero.pill": "✨ ৭ দিনের সাব্বাথ বিশ্রামবারে আপনার আগমন শুভ হোক",
     "hero.title": "ঈশ্বরের ভালোবাসায় যুক্ত, <span>বিশ্বাসে ও আশায় অটল থাকুন</span>",
     "hero.subtitle": "গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী - শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা, পবিত্র শাস্ত্র অধ্যয়ন এবং খ্রিস্টীয় ভ্রাতৃত্বের এক পবিত্র মিলনক্ষেত্র।",
     "hero.cta.worship": "<span>🕒</span> উপাসনার সময়সূচী",
@@ -65,7 +65,7 @@ const I18N_DICTIONARY = {
     "notice.text": "✝️ গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চে আপনাকে স্বাগতম! &nbsp;&nbsp;•&nbsp;&nbsp; 🕊️ প্রতি শনিবার সকাল ৯:১৫ মিনিটে শাবার স্কুল এবং সকাল ১০:৩০ মিনিটে প্রধান আরাধনা অনুষ্ঠিত হয়। &nbsp;&nbsp;•&nbsp;&nbsp; 📖 পবিত্র সাবাথ পালন করুন এবং ঈশ্বরের অনুগ্রহে ধন্য হোন। &nbsp;&nbsp;•&nbsp;&nbsp; 🙏 যেকোনো প্রার্থনার আবেদনের জন্য আমাদের প্রার্থনা অনুরোধ ফর্মে যোগাযোগ করুন।",
 
     // Sabbath Countdown & Daily Verse
-    "countdown.title": "<span>⏳</span> পরবর্তী সাবাথ উপাসনা শুরু হতে বাকি",
+    "countdown.title": "<span>⏳</span> পরবর্তী সাব্বাথ উপাসনা শুরু হতে বাকি",
     "countdown.badge": "শনিবার ৯:৩০ AM",
     "timer.days": "দিন",
     "timer.hours": "ঘণ্টা",
@@ -81,7 +81,7 @@ const I18N_DICTIONARY = {
     "worship.title": "পবিত্র সাব্বাথ ও সাপ্তাহিক উপাসনার সময়সূচী",
     "worship.desc": "সপ্তম দিনের সাব্বাথ বিশ্রামবারে ঈশ্বর আমাদের আমন্ত্রণ জানিয়েছেন তাঁর পবিত্র উপস্থিতিতে মিলিত হতে। আমাদের নিয়মিত আরাধনার সময়গুলো নিচে দেওয়া হলো:",
     "worship.card1.time": "<span>🕒</span> প্রতি শনিবার | সকাল ৯:৩০ - ১০:৪৫",
-    "worship.card1.title": "সাবাথ স্কুল (Sabbath School)",
+    "worship.card1.title": "সাব্বাথ স্কুল (Sabbath School)",
     "worship.card1.desc": "সমবেত স্তুতিগান, মিশন সংবাদ ও ছোট ছোট দলে বিভক্ত হয়ে প্রাণবন্ত বাইবেল আলোচনা ও পর্যালোচনা। শিশু থেকে বৃদ্ধ—সবার জন্য পৃথক ক্লাস রয়েছে।",
     "worship.card1.loc": "<span>📍 মূল হলরুম ও শ্রেণি কক্ষ</span>",
     "worship.card2.time": "<span>🕒</span> প্রতি শনিবার | সকাল ১১:০০ - ১২:৩০",
@@ -145,14 +145,14 @@ const I18N_DICTIONARY = {
     "min5.desc": "অ্যাডভেন্টিস্ট স্বাস্থ্য বার্তা (NEWSTART) প্রচার, বিনামূল্যে প্রাথমিক চিকিৎসা পরামর্শ, সচেতনতা ক্যাম্প এবং দুর্যোগে ক্ষতিগ্রস্ত পরিবারের পাশে দাঁড়ানো।",
     "min5.tag1": "🩺 স্বাস্থ্য সচেতনতা", "min5.tag2": "🌾 দুস্থদের ত্রাণ সহায়তা", "min5.tag3": "🌿 নিরামিষ খাদ্য পরামর্শ",
     "min6.title": "কোরাস দল ও সঙ্গীত পরিচর্যা",
-    "min6.desc": "সাবাথ সকাল ও বিশেষ উৎসবগুলোতে ঈশ্বরের মহিমা কীর্তনে সুমধুর সমবেত সঙ্গীত পরিবেশন এবং বাদ্যযন্ত্রে তরুণদের প্রশিক্ষণ প্রদান।",
+    "min6.desc": "সাব্বাথ সকাল ও বিশেষ উৎসবগুলোতে ঈশ্বরের মহিমা কীর্তনে সুমধুর সমবেত সঙ্গীত পরিবেশন এবং বাদ্যযন্ত্রে তরুণদের প্রশিক্ষণ প্রদান।",
     "min6.tag1": "🎼 বিশেষ গীতানুষ্ঠান", "min6.tag2": "🎸 বাদ্যযন্ত্র প্রশিক্ষণ", "min6.tag3": "🎄 ক্রিসমাস ক্যারল",
 
     // Live Stream Section
     "live.tag": "<span>🔴</span> অনলাইন সম্প্রচার",
     "live.title": "সাব্বাথ আরাধনার লাইভ স্ট্রিম ও প্রভুর বাণী",
     "live.desc": "যারা অসুস্থতা বা দূরত্বের কারণে চার্চে সশরীরে উপস্থিত হতে পারেন না, তারা অনলাইনেই আমাদের নিয়মিত সাবাথ সভা ও সঙ্গীতের সান্নিধ্য লাভ করতে পারেন:",
-    "live.video.title": "সাবাথ সকালের প্রধান আরাধনা ও বাক্য প্রচার",
+    "live.video.title": "সাব্বাথ সকালের প্রধান আরাধনা ও বাক্য প্রচার",
     "live.video.speaker": "বক্তা: চার্চ পালক | গাছবান মণ্ডলী",
     "live.playlist.header": "<span>📹</span> সাম্প্রতিক প্রভুর বাণী ও সঙ্গীতমালা",
     "live.sub.note": "📢 সরাসরি আমাদের ইউটিউব চ্যানেলে সাবস্ক্রাইব করতে ভিজিট করুন:",
@@ -161,7 +161,7 @@ const I18N_DICTIONARY = {
     // Gallery Section
     "gallery.tag": "<span>📸</span> স্মৃতির অ্যালবাম",
     "gallery.title": "আমাদের মণ্ডলীর ফটো ও ভিডিও গ্যালারি",
-    "gallery.desc": "সাবাথ উপাসনা, পবিত্র বাপ্তিস্ম, যুব উৎসব এবং সমাজসেবার স্মরণীয় কিছু মুহূর্তের জীবন্ত প্রতিচ্ছবি:",
+    "gallery.desc": "সাব্বাথ উপাসনা, পবিত্র বাপ্তিস্ম, যুব উৎসব এবং সমাজসেবার স্মরণীয় কিছু মুহূর্তের জীবন্ত প্রতিচ্ছবি:",
     "gallery.filter.all": "সব ছবি (All)",
     "gallery.filter.worship": "উপাসনা ও আরাধনা",
     "gallery.filter.baptism": "পবিত্র বাপ্তিস্ম",
@@ -677,17 +677,59 @@ function initMobileMenu() {
   const navLinks = document.getElementById('navLinks');
   if (!toggleBtn || !navLinks) return;
 
+  const resetDropdowns = () => {
+    navLinks.querySelectorAll('.nav-dropdown').forEach(d => {
+      d.classList.remove('open');
+      const menu = d.querySelector('.dropdown-menu');
+      if (menu) menu.classList.add('hidden');
+    });
+  };
+
   toggleBtn.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
     toggleBtn.setAttribute('aria-expanded', isOpen);
     toggleBtn.innerHTML = isOpen ? '✕' : '☰';
+    if (!isOpen) {
+      resetDropdowns();
+    }
   });
 
-  // Close nav on click link
-  navLinks.querySelectorAll('a').forEach(link => {
+  // Toggle dropdown on click on mobile devices
+  navLinks.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        e.stopPropagation();
+        const parent = toggle.closest('.nav-dropdown');
+        if (!parent) return;
+
+        const menu = parent.querySelector('.dropdown-menu');
+        const willOpen = !parent.classList.contains('open');
+
+        // Close other open dropdowns (accordion style)
+        navLinks.querySelectorAll('.nav-dropdown').forEach(d => {
+          if (d !== parent) {
+            d.classList.remove('open');
+            const otherMenu = d.querySelector('.dropdown-menu');
+            if (otherMenu) otherMenu.classList.add('hidden');
+          }
+        });
+
+        // Toggle this dropdown
+        parent.classList.toggle('open', willOpen);
+        if (menu) {
+          menu.classList.toggle('hidden', !willOpen);
+        }
+      }
+    });
+  });
+
+  // Close nav on click regular link or dropdown item (not dropdown-toggle)
+  navLinks.querySelectorAll('a:not(.dropdown-toggle)').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
       toggleBtn.innerHTML = '☰';
+      resetDropdowns();
     });
   });
 
@@ -696,6 +738,7 @@ function initMobileMenu() {
     if (!navLinks.contains(e.target) && !toggleBtn.contains(e.target)) {
       navLinks.classList.remove('open');
       toggleBtn.innerHTML = '☰';
+      resetDropdowns();
     }
   });
 }
