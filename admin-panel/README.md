@@ -7,7 +7,7 @@ The admin panel currently provides moderator login and full CRUD for the public 
 Requirements: Docker Desktop with Docker Compose.
 
 1. Copy `admin-panel/.env.example` to `admin-panel/.env`.
-2. Set unique values for `POSTGRES_PASSWORD`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 12 characters). URL-safe random strings work well for both passwords. Generate a signing key with:
+2. Set unique values for `POSTGRES_PASSWORD`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 6 characters). URL-safe random strings work well for both passwords. Generate a signing key with:
 
    ```powershell
    python -c "import secrets; print(secrets.token_urlsafe(48))"

@@ -302,18 +302,28 @@ memberForm.addEventListener('submit', async event => {
   }
 });
 
+const closeSidebar = () => {
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar) sidebar.classList.remove('open');
+  const toggle = document.getElementById('sidebarToggle');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+};
+
 document.getElementById('sidebarToggle').addEventListener('click', event => {
   const sidebar = document.getElementById('sidebar');
   const isOpen = sidebar.classList.toggle('open');
   event.currentTarget.setAttribute('aria-expanded', String(isOpen));
 });
 
+document.getElementById('sidebarClose')?.addEventListener('click', event => {
+  event.stopPropagation();
+  closeSidebar();
+});
+
 document.querySelectorAll('.side-link[data-section]').forEach(link => {
   link.addEventListener('click', () => {
     document.querySelectorAll('.side-link[data-section]').forEach(item => item.classList.remove('active'));
     link.classList.add('active');
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarToggle').setAttribute('aria-expanded', 'false');
   });
 });
 
