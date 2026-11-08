@@ -42,7 +42,7 @@ const I18N_DICTIONARY = {
     "nav.ministries.children": "শিশু বিভাগ/Sabbath School",
     "nav.ministries.music": "সঙ্গীত ও কোরাস দল",
     "nav.ministries.community": "সমাজসেবা ও স্বাস্থ্য বিভাগ",
-    "nav.livestream": "লাইভ স্ট্রিম",
+
     "nav.gallery": "গ্যালারি",
     "nav.gallery.photo": "ফটো গ্যালারি",
     "nav.gallery.video": "ভিডিও গ্যালারি",
