@@ -1,4 +1,15 @@
-const apiBase = (document.querySelector('meta[name="api-base"]')?.content || '').replace(/\/$/, '');
+// ==========================================
+// API Configuration (Vercel + Render Support)
+// ==========================================
+// ফ্রন্টএন্ড Vercel-এ এবং ব্যাকএন্ড Render-এ থাকলে <meta name="api-base" content="https://your-backend.onrender.com">
+// অথবা নিচের API_BASE_URL-এ আপনার Render ব্যাকএন্ড URL প্রদান করতে পারেন।
+const API_BASE_URL = (
+  document.querySelector('meta[name="api-base"]')?.content ||
+  window.__API_BASE__ ||
+  ''
+).replace(/\/$/, '');
+const apiBase = API_BASE_URL;
+
 const loginView = document.getElementById('loginView');
 const adminApp = document.getElementById('adminApp');
 const loginForm = document.getElementById('loginForm');
@@ -29,6 +40,12 @@ async function request(path, options = {}) {
     headers.set('X-CSRF-Token', csrfToken);
   }
 
+  // Cross-origin Authorization header support (Render + Vercel)
+  const token = sessionStorage.getItem('gasban_auth_token');
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
   const response = await fetch(`${apiBase}${path}`, {
     ...options,
     headers,
@@ -36,7 +53,7 @@ async function request(path, options = {}) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
-    if (response.status === 401 && path !== '/api/auth/login') {
+    if (response.status === 401 && path !== '/api/auth/login' && path !== '/api/login') {
       showLogin();
     }
     throw new Error(result.detail || 'অনুরোধটি সম্পন্ন করা যায়নি।');
@@ -46,6 +63,7 @@ async function request(path, options = {}) {
 
 function showLogin(message = '') {
   csrfToken = '';
+  sessionStorage.removeItem('gasban_auth_token');
   adminApp.hidden = true;
   loginView.hidden = false;
   loginError.textContent = message;
@@ -230,7 +248,10 @@ loginForm.addEventListener('submit', async event => {
         password: loginForm.elements.password.value,
       }),
     });
-    csrfToken = result.csrf_token;
+    csrfToken = result.csrf_token || '';
+    if (result.session_token) {
+      sessionStorage.setItem('gasban_auth_token', result.session_token);
+    }
     showAdmin(result.email);
     loginForm.reset();
     await loadDashboard();
@@ -248,6 +269,7 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
   } catch (error) {
     if (csrfToken) showToast(error.message);
   } finally {
+    sessionStorage.removeItem('gasban_auth_token');
     showLogin();
   }
 });
@@ -307,12 +329,26 @@ const closeSidebar = () => {
   if (sidebar) sidebar.classList.remove('open');
   const toggle = document.getElementById('sidebarToggle');
   if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (backdrop) backdrop.classList.remove('open');
 };
 
-document.getElementById('sidebarToggle').addEventListener('click', event => {
+const openSidebar = () => {
   const sidebar = document.getElementById('sidebar');
-  const isOpen = sidebar.classList.toggle('open');
-  event.currentTarget.setAttribute('aria-expanded', String(isOpen));
+  if (sidebar) sidebar.classList.add('open');
+  const toggle = document.getElementById('sidebarToggle');
+  if (toggle) toggle.setAttribute('aria-expanded', 'true');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (backdrop) backdrop.classList.add('open');
+};
+
+document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar?.classList.contains('open')) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
 });
 
 document.getElementById('sidebarClose')?.addEventListener('click', event => {
@@ -320,10 +356,17 @@ document.getElementById('sidebarClose')?.addEventListener('click', event => {
   closeSidebar();
 });
 
+document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
+  closeSidebar();
+});
+
 document.querySelectorAll('.side-link[data-section]').forEach(link => {
   link.addEventListener('click', () => {
     document.querySelectorAll('.side-link[data-section]').forEach(item => item.classList.remove('active'));
     link.classList.add('active');
+    if (window.innerWidth <= 700) {
+      closeSidebar();
+    }
   });
 });
 

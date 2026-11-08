@@ -9,6 +9,7 @@ from uuid import uuid4
 
 import uvicorn
 from fastapi import FastAPI, Depends, Form, File, UploadFile, Request, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -112,14 +113,46 @@ def init_database():
 
 init_database()
 
-app = FastAPI(title="Gasban SDA Church Local Server")
+app = FastAPI(title="Gasban SDA Church Server")
+
+# ----------------------------------------------------
+# CORS Configuration (Vercel Frontend + Render Backend)
+# ----------------------------------------------------
+allowed_origins = [
+    "https://gasbansdachurch.vercel.app",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "http://localhost:3000",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+]
+
+env_cors = os.getenv("CORS_ORIGINS", "")
+if env_cors:
+    allowed_origins.extend([o.strip().rstrip("/") for o in env_cors.split(",") if o.strip()])
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class LoginRequest(BaseModel):
     email: str
     password: str
 
 def get_current_session(request: Request):
+    # 1. Check session cookie
     session_id = request.cookies.get("gasban_admin_session")
+    # 2. Check Authorization Bearer header (for cross-origin requests)
+    if not session_id:
+        auth_header = request.headers.get("authorization", "")
+        if auth_header.lower().startswith("bearer "):
+            session_id = auth_header[7:].strip()
+
     if not session_id or session_id not in SESSIONS:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Please sign in.")
     session = SESSIONS[session_id]
@@ -134,7 +167,8 @@ def health():
     return {"status": "ok"}
 
 @app.post("/api/auth/login")
-def login(payload: LoginRequest):
+@app.post("/api/login")
+def login(payload: LoginRequest, request: Request):
     email = payload.email.strip().lower()
     pw_hash = hash_password(payload.password)
 
@@ -155,15 +189,23 @@ def login(payload: LoginRequest):
         "expires": datetime.now() + timedelta(hours=8)
     }
 
+    # Cross-origin HTTPS security check (Render / Production)
+    is_secure = False
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    if proto == "https" or os.getenv("RENDER") or os.getenv("COOKIE_SECURE", "").lower() == "true":
+        is_secure = True
+
     response = JSONResponse({
         "email": email,
-        "csrf_token": csrf_token
+        "csrf_token": csrf_token,
+        "session_token": session_id
     })
     response.set_cookie(
         key="gasban_admin_session",
         value=session_id,
         httponly=True,
-        samesite="lax",
+        secure=is_secure,
+        samesite="none" if is_secure else "lax",
         path="/"
     )
     return response
@@ -176,8 +218,14 @@ def current_session(session: dict = Depends(get_current_session)):
     }
 
 @app.post("/api/auth/logout")
+@app.post("/api/logout")
 def logout(request: Request):
     session_id = request.cookies.get("gasban_admin_session")
+    if not session_id:
+        auth_header = request.headers.get("authorization", "")
+        if auth_header.lower().startswith("bearer "):
+            session_id = auth_header[7:].strip()
+
     if session_id in SESSIONS:
         del SESSIONS[session_id]
     response = JSONResponse({"message": "Signed out."})

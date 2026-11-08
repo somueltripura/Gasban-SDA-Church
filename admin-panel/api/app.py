@@ -258,12 +258,17 @@ async def protect_api_responses(request: Request, call_next):
     return response
 
 
+cors_origins = sorted({origin.rstrip("/") for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip()})
+if not cors_origins:
+    cors_origins = ["https://gasbansdachurch.vercel.app", "http://localhost:8080", "http://127.0.0.1:8080"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=sorted({origin.rstrip("/") for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip()}),
+    allow_origins=cors_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "X-CSRF-Token"],
+    allow_headers=["*"],
 )
 app.mount("/media", StaticFiles(directory=UPLOAD_DIR), name="media")
 
@@ -275,6 +280,7 @@ def health(db: DbSession):
 
 
 @app.post("/api/auth/login")
+@app.post("/api/login")
 def login(payload: LoginRequest, request: Request, db: DbSession):
     if request.headers.get("origin", "").rstrip("/") not in request.app.state.allowed_origins:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Request origin is not allowed.")
