@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base" content="">
+  <meta name="description" content="Gasban SDA Church moderator dashboard">
+  <title>Admin Dashboard | Gasban SDA Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main id="loginView" class="login-layout">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">✝</span>
+        <span><strong>Gasban SDA Church</strong><small>Moderator access</small></span>
+      </a>
+      <p class="eyebrow">Secure Login</p>
+      <h1 id="loginTitle">Admin Panel Login</h1>
+      <p class="muted">Only authorized moderators can access this panel.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="254">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        <p id="loginError" class="form-error" role="alert" hidden></p>
+        <button class="button button-primary button-wide" type="submit">Log In</button>
+      </form>
+      <a class="back-link" href="../index.html">← Back to Website</a>
+    </section>
+  </main>
+
+  <div id="adminApp" class="admin-layout" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">✝</span>
+        <span><strong>Gasban SDA Church</strong><small>Moderator panel</small></span>
+      </a>
+      <p class="sidebar-label">Content Management</p>
+      <nav class="side-nav" aria-label="অ্যাডমিন নেভিগেশন">
+        <a class="side-link" href="#overviewSection" data-section="overview"><span aria-hidden="true">▦</span> ড্যাশবোর্ড</a>
+        <a class="side-link active" href="#membersSection" data-section="members"><span aria-hidden="true">♙</span> সদস্যবৃন্দ</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="side-link" href="../index.html" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> ওয়েবসাইট দেখুন</a>
+        <button id="logoutButton" class="side-link logout-button" type="button"><span aria-hidden="true">⇥</span> লগআউট</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <button id="sidebarToggle" class="icon-button mobile-only" type="button" aria-label="নেভিগেশন খুলুন" aria-expanded="false">☰</button>
+        <div>
+          <p class="eyebrow">GASBAN SDA CHURCH</p>
+          <h1 id="pageTitle">সদস্যবৃন্দ</h1>
+        </div>
+        <span id="moderatorEmail" class="moderator-email"></span>
+      </header>
+
+      <main class="content">
+        <section id="overviewSection" class="stats-grid" aria-label="সারসংক্ষেপ">
+          <article class="stat-card"><span class="stat-icon green">♙</span><div><p>মোট সদস্য</p><strong id="memberCount">—</strong></div></article>
+          <article class="stat-card"><span class="stat-icon gold">✝</span><div><p>পালক</p><strong id="pastorCount">—</strong></div></article>
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>ক্যাটাগরি</p><strong id="categoryCount">—</strong></div></article>
+        </section>
+
+        <section id="membersSection" class="panel" aria-labelledby="membersTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ডিরেক্টরি</p>
+              <h2 id="membersTitle">চার্চ সদস্য তালিকা</h2>
+              <p class="muted">সদস্যের তথ্য ও ছবি যোগ, সম্পাদনা বা মুছে ফেলুন।</p>
+            </div>
+            <button id="addMemberButton" class="button button-primary" type="button"><span aria-hidden="true">＋</span> নতুন সদস্য</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="memberSearch" type="search" placeholder="নাম, ফোন বা ক্যাটাগরি খুঁজুন" aria-label="সদস্য খুঁজুন">
+            </label>
+            <button id="refreshButton" class="button button-secondary" type="button">↻ <span>রিফ্রেশ</span></button>
+          </div>
+          <p id="loadError" class="notice notice-error" role="alert" hidden></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>সদস্য</th><th>ফোন</th><th>ক্যাটাগরি</th><th>চার্চ</th><th>অ্যাকশন</th></tr>
+              </thead>
+              <tbody id="memberRows"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden>
+              <span aria-hidden="true">♙</span>
+              <h3>এখনো কোনো সদস্য যোগ করা হয়নি</h3>
+              <p>শুরু করতে “নতুন সদস্য” বাটনে ক্লিক করুন।</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="memberDialog" class="member-dialog">
+    <form id="memberForm" class="dialog-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">সদস্য ডিরেক্টরি</p><h2 id="dialogTitle">নতুন সদস্য</h2></div>
+        <button id="closeDialogButton" class="icon-button" type="button" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="form-grid">
+        <label>পূর্ণ নাম <span>*</span><input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>ফোন নম্বর <span>*</span><input name="phone" required maxlength="40" type="tel" autocomplete="tel"></label>
+        <label>লিঙ্গ
+          <select name="gender"><option value="Male">পুরুষ</option><option value="Female">মহিলা</option><option value="Other">অন্যান্য</option></select>
+        </label>
+        <label>ক্যাটাগরি<input name="category" value="Church Member" maxlength="80" required></label>
+        <label class="full-width">চার্চের নাম<input name="church_name" value="Gasban SDA Church" maxlength="120" required></label>
+        <label class="full-width upload-label">প্রোফাইল ছবি
+          <input id="photoInput" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <small>JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</small>
+        </label>
+        <div id="photoPreview" class="photo-preview full-width" hidden></div>
+        <label id="removePhotoField" class="check-label full-width" hidden><input name="remove_photo" type="checkbox" value="true"> বর্তমান ছবি সরিয়ে দিন</label>
+        <label class="check-label full-width"><input name="is_pastor" type="checkbox" value="true"> পালক হিসেবে চিহ্নিত করুন (তালিকার শুরুতে দেখাবে)</label>
+      </div>
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancelDialogButton" class="button button-secondary" type="button">বাতিল</button>
+        <button id="saveMemberButton" class="button button-primary" type="submit">সেভ করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

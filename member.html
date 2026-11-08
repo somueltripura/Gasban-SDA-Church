@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="bn" class="font-md" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base" content="">
+  <meta name="description" content="গাছবান সেভেন্থ-ডে অ্যাডভেন্টিস্ট চার্চের সদস্য পরিচিতি।">
+  <meta name="author" content="Gasban Seventh-day Adventist Church">
+  <title>মণ্ডলীর সদস্যবৃন্দ | Gasban SDA Church</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="top-contact-info">
+        <span class="top-contact-item" data-i18n="util.location">📍 গাছবান, খাগড়াছড়ি সদর</span>
+        <span class="top-contact-item" data-i18n="util.phone">📞 +৮৮০ ১৭০০-০০০০০০</span>
+        <span class="top-contact-item">✉️ gasbansdachurch@gmail.com</span>
+      </div>
+      <div class="top-tools">
+        <div class="lang-switcher" title="ভাষা পরিবর্তন করুন / Change Language">
+          <button class="lang-btn active" data-lang="bn" aria-label="বাংলা ভাষা">বাংলা</button>
+          <button class="lang-btn" data-lang="en" aria-label="English Language">English</button>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="থিম পরিবর্তন করুন">
+          🌙 <span>ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html#home" class="brand-logo" aria-label="গাছবান এসডিএ চার্চ হোম">
+        <div class="top-logo hover:shadow-lg transition-all duration-300" aria-hidden="true">✝</div>
+        <div class="brand-text">
+          <h1 data-i18n="brand.title">গাছবান এসডিএ চার্চ</h1>
+          <span data-i18n="brand.subtitle">GASBAN SEVENTH-DAY ADVENTIST CHURCH</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="মূল মেনু">
+        <a href="index.html#home" class="nav-link" data-i18n="nav.home">হোম</a>
+        <div class="nav-dropdown">
+          <a href="index.html#about" class="nav-link dropdown-toggle" data-i18n="nav.about">আমাদের সম্পর্কে</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#about" class="dropdown-item" data-i18n="nav.about.history">Our History</a></li>
+            <li><a href="index.html#about-beliefs" class="dropdown-item" data-i18n="nav.about.beliefs">Beliefs &amp; Doctrines - SDA Core Beliefs</a></li>
+            <li><a href="index.html#about-leadership" class="dropdown-item" data-i18n="nav.about.leadership">Leadership &amp; Pastors</a></li>
+            <li><a href="index.html#about-mission" class="dropdown-item" data-i18n="nav.about.mission">Mission &amp; Vision</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <a href="index.html#worship" class="nav-link dropdown-toggle" data-i18n="nav.worship">উপাসনা ও সময়সূচী</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#worship-sabbath-school" class="dropdown-item" data-i18n="nav.worship.sabbath">শনিবারের শাবার স্কুল</a></li>
+            <li><a href="index.html#worship-divine-service" class="dropdown-item" data-i18n="nav.worship.divine">প্রধান আরাধনা</a></li>
+            <li><a href="index.html#worship-prayer" class="dropdown-item" data-i18n="nav.worship.prayer">সন্ধ্যা প্রার্থনা</a></li>
+            <li><a href="index.html#worship-communion" class="dropdown-item" data-i18n="nav.worship.communion">বিশেষ সেবা ও পবিত্র ভোজ</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <a href="index.html#ministries" class="nav-link dropdown-toggle" data-i18n="nav.ministries">কার্যক্রম ও সংঘ</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="member.html" class="dropdown-item" data-i18n="nav.church.member">মণ্ডলীর সদস্যবৃন্দ</a></li>
+            <li><a href="index.html#ministry-youth" class="dropdown-item" data-i18n="nav.ministries.youth">যুব সংঘ</a></li>
+            <li><a href="index.html#ministry-women" class="dropdown-item" data-i18n="nav.ministries.women">নারী সংঘ</a></li>
+            <li><a href="index.html#ministry-children" class="dropdown-item" data-i18n="nav.ministries.children">শিশু বিভাগ/Sabbath School</a></li>
+            <li><a href="index.html#ministry-music" class="dropdown-item" data-i18n="nav.ministries.music">সঙ্গীত ও কোরাস দল</a></li>
+            <li><a href="index.html#ministry-community" class="dropdown-item" data-i18n="nav.ministries.community">সমাজসেবা ও স্বাস্থ্য বিভাগ</a></li>
+          </ul>
+        </div>
+        <a href="index.html#live-stream" class="nav-link" data-i18n="nav.livestream">লাইভ স্ট্রিম</a>
+        <div class="nav-dropdown">
+          <a href="index.html#gallery" class="nav-link dropdown-toggle" data-i18n="nav.gallery">গ্যালারি</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.photo">ফটো গ্যালারি</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.video">ভিডিও গ্যালারি</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.events">Special Events &amp; Christmas</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.baptism">Baptism Moments</a></li>
+          </ul>
+        </div>
+        <a href="index.html#prayer" class="nav-link" data-i18n="nav.prayer">প্রার্থনার আবেদন</a>
+        <div class="nav-dropdown">
+          <a href="index.html#contact" class="nav-link dropdown-toggle" data-i18n="nav.contact">যোগাযোগ</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.leadership">নেতৃবৃন্দের সাথে যোগাযোগ</a></li>
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.location">চার্চের ঠিকানা ও ম্যাপ</a></li>
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.social">সোশ্যাল মিডিয়া পেজ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="text-center">
+          <div class="section-tag"><span aria-hidden="true">🤝</span> আমাদের চার্চ পরিবার</div>
+          <h2 class="section-title">মণ্ডলীর সদস্যবৃন্দ</h2>
+          <p class="section-desc">গাছবান এসডিএ চার্চের সদস্যদের পরিচিতি</p>
+        </div>
+
+        <p class="mx-auto mt-6 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-center text-sm leading-6 text-amber-900">
+          নিচের নাম ও ফোন নম্বরগুলো শুধু নমুনা জন্য। প্রকাশের আগে প্রকৃত তথ্য এবং সদস্যদের সম্মতি নিয়ে হালনাগাদ করা হবে।
+        </p>
+
+        <div id="memberGrid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <img src="assets/images/pastor.png" alt="Gasban SDA Church-এর পালক" class="mx-auto mb-4 h-28 w-28 rounded-full border-4 border-emerald-100 object-cover">
+            <span class="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">চার্চ পালক</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">পালকের নাম হালনাগাদ করুন</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: নমুনা নম্বর যোগ করুন</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">তাপস ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">গোপি ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">বেনজামিন ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">রনি ত্রিপুরা </h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">মিল্টন ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">পুষ্পিতা ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">বিকাশ চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">মালতী মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">দীনেশ ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">রবিন ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">অনিতা ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">প্রশান্ত চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">সুমিতা মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">নির্মল ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">চন্দনা চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">সঞ্জয় মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">মেরিনা ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">তুষার চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">লিপি মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">রাকেশ ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">রূপা ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">মাইকেল চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">কল্পনা মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">সুব্রত ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">বর্ণালী চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">অমল মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">নন্দিতা ত্রিপুরা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যের ছবি পরে যোগ করুন">👨</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্য</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">বিজয় চাকমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-white p-6 text-center shadow-md transition hover:shadow-lg">
+            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-4 border-emerald-100 bg-emerald-50 text-5xl" role="img" aria-label="সদস্যার ছবি পরে যোগ করুন">👩</div>
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">নমুনা সদস্যা</span>
+            <h3 class="mt-3 text-lg font-semibold text-gray-900">প্রিয়া মারমা</h3>
+            <p class="mt-1 text-sm text-gray-600">Gasban SDA Church</p>
+            <p class="mt-3 text-sm text-gray-600">ফোন: 01XXX-XXXXXX</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
+            <div class="brand-emblem" style="width: 38px; height: 38px; font-size: 1.2rem;">✝</div>
+            <h3 style="margin: 0;" data-i18n="brand.title">গাছবান এসডিএ চার্চ</h3>
+          </div>
+          <p class="text-justify" data-i18n="footer.desc">
+            গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।
+          </p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" title="ফেসবুক পেজ" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="ইউটিউব চ্যানেল" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="ইন্সটাগ্রাম পেজ" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.links.title">প্রয়োজনীয় লিংক</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html#home" data-i18n="nav.home">হোম</a></li>
+            <li><a href="index.html#about" data-i18n="footer.links.about">আমাদের সম্পর্কে</a></li>
+            <li><a href="index.html#worship" data-i18n="nav.worship">উপাসনার সময়সূচী</a></li>
+            <li><a href="index.html#ministries" data-i18n="nav.ministries">কার্যক্রম ও সংঘসমূহ</a></li>
+            <li><a href="index.html#gallery" data-i18n="nav.gallery">ফটো ও ভিডিও গ্যালারি</a></li>
+            <li><a href="index.html#prayer" data-i18n="nav.prayer">প্রার্থনার আবেদন</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.hours.title">উপাসনার সময়</h4>
+          <div class="footer-hours-item" data-i18n="footer.hours.card1"><strong>সাব্বাথ স্কুল:</strong> শনিবার সকাল ৯:৩০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card2"><strong>প্রধান আরাধনা:</strong> শনিবার সকাল ১১:০০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card3"><strong>যুব সংঘ (AY):</strong> শনিবার বিকাল ৩:৩০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card4"><strong>পারিবারিক প্রার্থনা:</strong> বুধবার সন্ধ্যা ৭:০০</div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.beliefs.title">আমাদের মূল বিশ্বাস</h4>
+          <p style="font-size: 0.88rem; color: #B9C7BE; line-height: 1.6; margin-bottom: 1rem;" data-i18n="footer.beliefs.quote">
+            “যাঁহারা ঈশ্বরের আজ্ঞা ও যীশুর বিশ্বাস পালন করে, তাহাদের ধৈর্য্য এই স্থানে।”
+            <br><span style="color: #F1C965; font-size: 0.8rem;">— প্রকাশিত বাক্য ১৪:১২</span>
+          </p>
+          <p style="font-size: 0.85rem; color: #8DA596;" data-i18n="footer.beliefs.sub">
+            Seventh-day Adventist World Church এর অংশ হিসেবে আমরা সমগ্র বিশ্বে সুসমাচার প্রচারের সহযাত্রী।
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footer.copy">
+          © 2026 Gasban Seventh-day Adventist Church | All rights reserved | Design &amp; Development: <a href="https://www.facebook.com/somuel22" target="_blank" rel="noopener">Code by Somu</a>.
+        </div>
+        <div data-i18n="footer.motto">পবিত্র সাব্বাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="admin-panel/public-members.js"></script>
+</body>
+</html>

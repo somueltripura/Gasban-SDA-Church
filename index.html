@@ -67,7 +67,7 @@
     <div class="container nav-container">
       <!-- Brand Logo -->
       <a href="#home" class="brand-logo" aria-label="গাছবান এসডিএ চার্চ হোম">
-        <div class="brand-emblem" aria-hidden="true">
+        <div class="top-logo hover:shadow-lg transition-all duration-300" aria-hidden="true">
           <!-- SDA Cross & Open Bible / Flame Symbolism -->
           ✝
         </div>
@@ -139,6 +139,11 @@
             কার্যক্রম ও সংঘ
           </a>
           <ul class="dropdown-menu hidden md:block">
+            <li>
+              <a href="member.html" class="dropdown-item" data-i18n="nav.church.member">
+                মন্ডলীর সদস্যবৃন্দ
+              </a>
+            </li>
             <li>
               <a href="#ministry-youth" class="dropdown-item" data-i18n="nav.ministries.youth">
                 যুব সংঘ
@@ -247,13 +252,13 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#worship" class="btn btn-gold" data-i18n="hero.cta.worship">
+            <a href="#worship" class="btn btn-gold hover:bg-transparent" data-i18n="hero.cta.worship">
               <span>🕒</span> উপাসনার সময়সূচী
             </a>
-            <a href="#live-stream" class="btn btn-outline" style="border-color:#FAF4E8; color:#FAF4E8;" data-i18n="hero.cta.live">
+            <a href="#live-stream" class="btn btn-outline  hover:bg-amber-600 transition-duration ease-in" color:#FAF4E8;" data-i18n="hero.cta.live">
               <span>📺</span> অনলাইন সভা ও লাইভ
             </a>
-            <a href="#prayer" class="btn btn-primary" style="background: rgba(28, 59, 43, 0.85); backdrop-filter: blur(8px);" data-i18n="hero.cta.prayer">
+            <a href="#prayer" class="btn btn-primary hover:bg-amber-600 transition-duration ease-in" backdrop-filter: blur(8px);" data-i18n="hero.cta.prayer">
               <span>🕊️</span> প্রার্থনা অনুরোধ পাঠান
             </a>
           </div>
@@ -509,7 +514,7 @@
             </div>
 
             <div style="margin-top: 1.5rem;">
-              <a href="#contact" class="btn btn-primary" data-i18n="about.btn">
+              <a href="#contact" class="btn btn-primary bg-amber-600 hover:shadow-lg" data-i18n="about.btn">
                 আমাদের সাথে পরিচিত হোন →
               </a>
             </div>
@@ -949,7 +954,7 @@
                   </label>
                 </div>
 
-                <button type="submit" class="btn btn-gold" style="width: 100%; font-size: 1.05rem;" data-i18n="prayer.form.submit">
+                <button type="submit" class="btn bg-amber-600 hover:shadow-lg" style="width: 100%; font-size: 1.05rem;" data-i18n="prayer.form.submit">
                   <span>🙏</span> প্রার্থনার আবেদন জমা দিন
                 </button>
               </form>
@@ -978,7 +983,7 @@
           <!-- Contact Details Cards -->
           <div class="contact-cards-stack">
             
-            <div class="contact-card-item">
+            <div class="contact-card-item hover:shadow-lg transition-all duration-300">
               <div class="contact-card-icon">📍</div>
               <div class="contact-card-info">
                 <h4 data-i18n="contact.card1.title">চার্চের সঠিক অবস্থান</h4>
@@ -986,7 +991,7 @@
               </div>
             </div>
 
-            <div class="contact-card-item">
+            <div class="contact-card-item hover:shadow-lg transition-all duration-300">
               <div class="contact-card-icon">📞</div>
               <div class="contact-card-info">
                 <h4 data-i18n="contact.card2.title">সরাসরি ফোন করুন</h4>
@@ -994,7 +999,7 @@
               </div>
             </div>
 
-            <div class="contact-card-item">
+            <div class="contact-card-item hover:shadow-lg transition-all duration-300">
               <div class="contact-card-icon">✉️</div>
               <div class="contact-card-info">
                 <h4 data-i18n="contact.card3.title">ইমেইল ঠিকানা</h4>
@@ -1002,7 +1007,7 @@
               </div>
             </div>
 
-            <div class="contact-card-item">
+            <div class="contact-card-item hover:shadow-lg transition-all duration-300">
               <div class="contact-card-icon">🕒</div>
               <div class="contact-card-info">
                 <h4 data-i18n="contact.card4.title">সাক্ষাতের সময়</h4>
@@ -1020,7 +1025,7 @@
                 <div class="form-group" style="margin-bottom: 0.8rem;">
                   <textarea name="contactMessage" class="form-control" style="min-height: 80px;" data-i18n-placeholder="contact.form.msg.ph" placeholder="আপনার বার্তা বা প্রশ্ন..." required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.form.submit">
+                <button type="submit" class="p-4 rounded-full border-2px-solid border-green-400 bg-amber-400 cursor-pointer hover:shadow-lg transition-all duration-300" style="width: 100%;" data-i18n="contact.form.submit">
                   বার্তা পাঠান ✉️
                 </button>
               </form>

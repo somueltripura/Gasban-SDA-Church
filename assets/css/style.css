@@ -320,7 +320,19 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.8rem;
   text-decoration: none;
 }
-
+.top-logo{
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--primary) 0%, #0F2319 100%);
+  color: var(--accent-gold);
+  border-radius: 25px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  border: 1px solid orange;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
 .brand-emblem {
   width: 46px;
   height: 46px;
@@ -519,44 +531,36 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #12281D 100%);
+  background: transparent;
+  border: 1.5px solid white;
   color: #FFFFFF;
   box-shadow: 0 4px 14px rgba(28, 59, 43, 0.25);
 }
 
-.btn-primary:hover {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(28, 59, 43, 0.32);
-}
 
 .btn-gold {
   background: linear-gradient(135deg, #E0A629 0%, #C99726 100%);
   color: #17211B;
-  box-shadow: var(--shadow-gold);
 }
 
-.btn-gold:hover {
-  background: linear-gradient(135deg, #ECC047 0%, #D4AF37 100%);
-  transform: translateY(-2px);
+.btn-gold:hover{
+  background: transparent;
+  border: 1.5px solid white;
+  color: #FFFFFF;
+  transition: all .3s ease-in-out;
+  box-shadow: var(--shadow-md);
 }
+
 
 .btn-outline {
-  border: 1.5px solid var(--primary);
-  color: var(--primary);
+  border: 1.5px solid white;
+  color: #FFFFFF;
   background: transparent;
 }
 
 [data-theme="dark"] .btn-outline {
   border-color: var(--accent-gold);
   color: var(--accent-gold);
-}
-
-.btn-outline:hover {
-  background: var(--primary);
-  transform: translateY(-2px);
-
 }
 
 .mobile-menu-toggle {

@@ -1,0 +1,7 @@
+.env
+admin-panel/.env
+admin-panel/uploads/
+admin-panel/api/uploads/
+__pycache__/
+*.py[cod]
+.venv/

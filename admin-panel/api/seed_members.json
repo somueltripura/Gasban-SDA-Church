@@ -1,0 +1,272 @@
+[
+  {
+    "name": "পালকের নাম হালনাগাদ করুন",
+    "gender": "Other",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": "/assets/images/pastor.png",
+    "category": "Church Pastor",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": true
+  },
+  {
+    "name": "তাপস ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "গোপি ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "বেনজামিন ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "রনি ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "মিল্টন ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "পুষ্পিতা ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "বিকাশ চাকমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "মালতী মারমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "দীনেশ ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "রবিন ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "অনিতা ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "প্রশান্ত চাকমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "সুমিতা মারমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "নির্মল ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "চন্দনা চাকমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "সঞ্জয় মারমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "মেরিনা ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "তুষার চাকমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "লিপি মারমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "রাকেশ ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "রূপা ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "মাইকেল চাকমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "কল্পনা মারমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "সুব্রত ত্রিপুরা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "বর্ণালী চাকমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "অমল মারমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "নন্দিতা ত্রিপুরা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "বিজয় চাকমা",
+    "gender": "Male",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  },
+  {
+    "name": "প্রিয়া মারমা",
+    "gender": "Female",
+    "phone": "01XXX-XXXXXX",
+    "photo_url": null,
+    "category": "Church Member",
+    "church_name": "Gasban SDA Church",
+    "is_pastor": false
+  }
+]
