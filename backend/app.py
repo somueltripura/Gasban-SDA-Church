@@ -6,25 +6,62 @@ import io
 import json
 import os
 import secrets
+import base64
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Annotated, Iterator
+from typing import Annotated, Iterator, TypeAlias
 from uuid import uuid4
 import warnings
 
-import jwt
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
-from pwdlib import PasswordHash
+try:
+    from pwdlib import PasswordHash  # type: ignore[import-not-found]
+except ImportError:
+    class PasswordHash:
+        """Use stdlib PBKDF2 when the optional pwdlib package is unavailable."""
+
+        @classmethod
+        def recommended(cls):
+            return cls()
+
+        def hash(self, password: str) -> str:
+            salt = secrets.token_bytes(16)
+            iterations = 600_000
+            digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, iterations)
+            return "$pbkdf2-sha256${}${}${}".format(
+                iterations,
+                _b64url_encode(salt),
+                _b64url_encode(digest),
+            )
+
+        def verify(self, password: str, encoded: str) -> bool:
+            try:
+                scheme, algorithm, iterations, salt, expected = encoded.split("$")
+                if scheme or algorithm != "pbkdf2-sha256":
+                    return False
+                count = int(iterations)
+                if count < 1:
+                    return False
+                actual = hashlib.pbkdf2_hmac(
+                    "sha256", password.encode(), _b64url_decode(salt), count
+                )
+                return hmac.compare_digest(actual, _b64url_decode(expected))
+            except (ValueError, TypeError):
+                return False
+
+
+    def _b64url_decode(value: str) -> bytes:
+        return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import Boolean, DateTime, Integer, String, create_engine, func, select
-from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy import Boolean, DateTime, Integer, String, create_engine, func, select  # pyright: ignore[reportMissingImports]
+from sqlalchemy.dialects.postgresql import insert as pg_insert  # pyright: ignore[reportMissingImports]
+from sqlalchemy.exc import SQLAlchemyError  # pyright: ignore[reportMissingImports]
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker  # pyright: ignore[reportMissingImports]
 
 
 PASSWORD_HASHER = PasswordHash.recommended()
@@ -95,6 +132,50 @@ class AdminSession(BaseModel):
     csrf_token: str
 
 
+class InvalidSessionToken(ValueError):
+    pass
+
+
+def _b64url_encode(value: bytes) -> str:
+    return base64.urlsafe_b64encode(value).rstrip(b"=").decode("ascii")
+
+
+def encode_session_token(claims: dict, secret: str) -> str:
+    header = _b64url_encode(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+    payload = {
+        key: int(value.timestamp()) if isinstance(value, datetime) else value
+        for key, value in claims.items()
+    }
+    body = _b64url_encode(json.dumps(payload, separators=(",", ":")).encode())
+    signing_input = f"{header}.{body}"
+    signature = hmac.new(secret.encode(), signing_input.encode("ascii"), hashlib.sha256).digest()
+    return f"{signing_input}.{_b64url_encode(signature)}"
+
+
+def decode_session_token(token: str, secret: str) -> dict:
+    try:
+        header_part, payload_part, signature_part = token.split(".")
+        signing_input = f"{header_part}.{payload_part}"
+        signature = base64.urlsafe_b64decode(signature_part + "=" * (-len(signature_part) % 4))
+        expected = hmac.new(secret.encode(), signing_input.encode("ascii"), hashlib.sha256).digest()
+        if not hmac.compare_digest(signature, expected):
+            raise InvalidSessionToken
+        header = json.loads(base64.urlsafe_b64decode(header_part + "=" * (-len(header_part) % 4)))
+        claims = json.loads(base64.urlsafe_b64decode(payload_part + "=" * (-len(payload_part) % 4)))
+        if not isinstance(header, dict) or header.get("alg") != "HS256" or not isinstance(claims, dict):
+            raise InvalidSessionToken
+        expiration = claims.get("exp")
+        issued_at = claims.get("iat")
+        now = datetime.now(timezone.utc).timestamp()
+        if isinstance(expiration, bool) or not isinstance(expiration, (int, float)) or expiration <= now:
+            raise InvalidSessionToken
+        if isinstance(issued_at, (int, float)) and issued_at > now:
+            raise InvalidSessionToken
+        return claims
+    except (ValueError, TypeError, UnicodeError, json.JSONDecodeError, base64.binascii.Error):
+        raise InvalidSessionToken from None
+
+
 def get_cookie_settings() -> tuple[bool, str]:
     secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"
     same_site = os.getenv("COOKIE_SAMESITE", "lax").lower()
@@ -115,10 +196,10 @@ def get_current_admin(request: Request, db: Annotated[Session, Depends(get_db)])
     if not token:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Please sign in.")
     try:
-        claims = jwt.decode(token, request.app.state.jwt_secret, algorithms=["HS256"])
+        claims = decode_session_token(token, request.app.state.jwt_secret)
         admin_id = int(claims["sub"])
         csrf_token = str(claims["csrf"])
-    except (jwt.InvalidTokenError, KeyError, TypeError, ValueError):
+    except (InvalidSessionToken, KeyError, TypeError, ValueError):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session expired. Please sign in.")
     admin = db.get(Admin, admin_id)
     if admin is None or type(claims.get("ver")) is not int or claims["ver"] != admin.token_version:
@@ -133,8 +214,8 @@ def get_current_admin(request: Request, db: Annotated[Session, Depends(get_db)])
     return AdminSession(admin_id=admin_id, csrf_token=csrf_token)
 
 
-AdminRequired = Annotated[AdminSession, Depends(get_current_admin)]
-DbSession = Annotated[Session, Depends(get_db)]
+AdminRequired: TypeAlias = Annotated[AdminSession, Depends(get_current_admin)]
+DbSession: TypeAlias = Annotated[Session, Depends(get_db)]
 
 
 def client_key(request: Request, secret: str) -> str:
@@ -313,10 +394,9 @@ def login(payload: LoginRequest, request: Request, db: DbSession):
         db.delete(attempt)
         db.commit()
     csrf_token = secrets.token_urlsafe(32)
-    token = jwt.encode(
+    token = encode_session_token(
         {"sub": str(admin.id), "csrf": csrf_token, "ver": admin.token_version, "exp": now + TOKEN_LIFETIME, "iat": now},
         request.app.state.jwt_secret,
-        algorithm="HS256",
     )
     response = JSONResponse({"csrf_token": csrf_token, "email": admin.email})
     response.set_cookie(
