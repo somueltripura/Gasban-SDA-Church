@@ -1,8 +1,6 @@
 // ==========================================
 // API Configuration (Vercel + Render Support)
 // ==========================================
-// ফ্রন্টএন্ড Vercel-এ এবং ব্যাকএন্ড Render-এ থাকলে <meta name="api-base" content="https://your-backend.onrender.com">
-// অথবা নিচের API_BASE_URL-এ আপনার Render ব্যাকএন্ড URL প্রদান করতে পারেন।
 const API_BASE_URL = (
   document.querySelector('meta[name="api-base"]')?.content ||
   window.__API_BASE__ ||
@@ -73,7 +71,8 @@ function showLogin(message = '') {
 function showAdmin(email) {
   loginView.hidden = true;
   adminApp.hidden = false;
-  document.getElementById('moderatorEmail').textContent = email;
+  const modEl = document.getElementById('moderatorEmail');
+  if (modEl) modEl.textContent = email;
 }
 
 function showToast(message) {
@@ -94,19 +93,23 @@ function makeCell(text) {
 }
 
 function renderMembers() {
-  const query = document.getElementById('memberSearch').value.trim().toLocaleLowerCase();
+  const searchInput = document.getElementById('memberSearch');
+  const query = searchInput ? searchInput.value.trim().toLocaleLowerCase() : '';
   const visibleMembers = members.filter(member =>
     [member.name, member.phone, member.category, member.church_name]
       .some(value => value.toLocaleLowerCase().includes(query))
   );
+  if (!memberRows) return;
   memberRows.replaceChildren();
-  emptyState.hidden = visibleMembers.length > 0;
-  if (members.length && !visibleMembers.length) {
-    emptyState.querySelector('h3').textContent = 'কোনো সদস্য পাওয়া যায়নি';
-    emptyState.querySelector('p').textContent = 'অন্য নাম, ফোন বা ক্যাটাগরি দিয়ে খুঁজুন।';
-  } else {
-    emptyState.querySelector('h3').textContent = 'এখনো কোনো সদস্য যোগ করা হয়নি';
-    emptyState.querySelector('p').textContent = 'শুরু করতে “নতুন সদস্য” বাটনে ক্লিক করুন।';
+  if (emptyState) {
+    emptyState.hidden = visibleMembers.length > 0;
+    if (members.length && !visibleMembers.length) {
+      emptyState.querySelector('h3').textContent = 'কোনো সদস্য পাওয়া যায়নি';
+      emptyState.querySelector('p').textContent = 'অন্য নাম, ফোন বা ক্যাটাগরি দিয়ে খুঁজুন।';
+    } else {
+      emptyState.querySelector('h3').textContent = 'এখনো কোনো সদস্য যোগ করা হয়নি';
+      emptyState.querySelector('p').textContent = 'শুরু করতে “নতুন সদস্য” বাটনে ক্লিক করুন।';
+    }
   }
 
   for (const member of visibleMembers) {
@@ -148,6 +151,7 @@ function renderMembers() {
     editButton.className = 'small-action';
     editButton.textContent = 'সম্পাদনা';
     editButton.addEventListener('click', () => openEditor(member));
+
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
     deleteButton.className = 'small-action delete';
@@ -161,20 +165,34 @@ function renderMembers() {
 }
 
 async function loadDashboard() {
-  loadError.hidden = true;
+  if (loadError) loadError.hidden = true;
   try {
     const [memberData, stats] = await Promise.all([
       request('/api/members'),
       request('/api/dashboard'),
     ]);
     members = memberData;
-    document.getElementById('memberCount').textContent = stats.members;
-    document.getElementById('pastorCount').textContent = stats.pastors;
-    document.getElementById('categoryCount').textContent = stats.categories;
+    const countEl = document.getElementById('memberCount');
+    if (countEl) countEl.textContent = stats.members;
+    const pastorEl = document.getElementById('pastorCount');
+    if (pastorEl) pastorEl.textContent = stats.pastors;
+    const catEl = document.getElementById('categoryCount');
+    if (catEl) catEl.textContent = stats.categories;
     renderMembers();
   } catch (error) {
-    loadError.textContent = error.message;
-    loadError.hidden = false;
+    if (loadError) {
+      loadError.textContent = error.message;
+      loadError.hidden = false;
+    }
+  }
+}
+
+function updateDateDisplay() {
+  const dateEl = document.getElementById('currentDateText');
+  if (dateEl) {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateEl.textContent = `Today: ${now.toLocaleDateString('en-US', options)}`;
   }
 }
 
@@ -263,7 +281,7 @@ loginForm.addEventListener('submit', async event => {
   }
 });
 
-document.getElementById('logoutButton').addEventListener('click', async () => {
+document.getElementById('logoutButton')?.addEventListener('click', async () => {
   try {
     await request('/api/auth/logout', { method: 'POST' });
   } catch (error) {
@@ -274,13 +292,13 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
   }
 });
 
-document.getElementById('addMemberButton').addEventListener('click', () => openEditor());
-document.getElementById('refreshButton').addEventListener('click', loadDashboard);
-document.getElementById('memberSearch').addEventListener('input', renderMembers);
-document.getElementById('closeDialogButton').addEventListener('click', () => memberDialog.close());
-document.getElementById('cancelDialogButton').addEventListener('click', () => memberDialog.close());
+document.getElementById('addMemberButton')?.addEventListener('click', () => openEditor());
+document.getElementById('refreshButton')?.addEventListener('click', loadDashboard);
+document.getElementById('memberSearch')?.addEventListener('input', renderMembers);
+document.getElementById('closeDialogButton')?.addEventListener('click', () => memberDialog.close());
+document.getElementById('cancelDialogButton')?.addEventListener('click', () => memberDialog.close());
 
-photoInput.addEventListener('change', () => {
+photoInput?.addEventListener('change', () => {
   const file = photoInput.files?.[0];
   if (!file) return setPhotoPreview('');
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
@@ -296,12 +314,12 @@ photoInput.addEventListener('change', () => {
   previewObjectUrl = imageUrlForPreview;
 });
 
-memberDialog.addEventListener('close', () => {
+memberDialog?.addEventListener('close', () => {
   revokePreview();
   photoInput.value = '';
 });
 
-memberForm.addEventListener('submit', async event => {
+memberForm?.addEventListener('submit', async event => {
   event.preventDefault();
   formError.hidden = true;
   const saveButton = document.getElementById('saveMemberButton');
@@ -324,6 +342,7 @@ memberForm.addEventListener('submit', async event => {
   }
 });
 
+// Sidebar Mobile Toggling
 const closeSidebar = () => {
   const sidebar = document.getElementById('sidebar');
   if (sidebar) sidebar.classList.remove('open');
@@ -360,22 +379,97 @@ document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
   closeSidebar();
 });
 
+// ==========================================================================
+// SPA Navigation & Section Switching
+// ==========================================================================
+function switchSection(sectionName) {
+  // Update sidebar active link
+  document.querySelectorAll('.side-link[data-section]').forEach(item => {
+    item.classList.toggle('active', item.dataset.section === sectionName);
+  });
+
+  // Switch visible view
+  const views = document.querySelectorAll('.admin-view');
+  let targetView = document.getElementById(`view-${sectionName}`);
+  if (!targetView) {
+    targetView = document.getElementById('view-dashboard');
+    sectionName = 'dashboard';
+  }
+  views.forEach(v => { v.hidden = true; });
+  if (targetView) {
+    targetView.hidden = false;
+  }
+
+  // Auto close mobile drawer
+  if (window.innerWidth <= 900) {
+    closeSidebar();
+  }
+}
+
+// Side Links click handlers
 document.querySelectorAll('.side-link[data-section]').forEach(link => {
-  link.addEventListener('click', () => {
-    document.querySelectorAll('.side-link[data-section]').forEach(item => item.classList.remove('active'));
-    link.classList.add('active');
-    if (window.innerWidth <= 700) {
-      closeSidebar();
+  link.addEventListener('click', (e) => {
+    const section = link.dataset.section;
+    if (section) {
+      e.preventDefault();
+      switchSection(section);
+      window.location.hash = section;
     }
   });
 });
 
+// Quick Action Buttons on Dashboard
+document.querySelectorAll('.quick-action-btn[data-action]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.action;
+    if (target) {
+      switchSection(target);
+      window.location.hash = target;
+    }
+  });
+});
+
+// Other links that trigger section switch
+document.querySelectorAll('[data-section-trigger]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = link.dataset.sectionTrigger;
+    if (target) {
+      switchSection(target);
+      window.location.hash = target;
+    }
+  });
+});
+
+// Global Search input handler (searches members and quick jumps)
+document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
+  const val = e.target.value.trim().toLowerCase();
+  if (val.length > 1) {
+    // Switch to members and perform search if looking for a person
+    const memberSearch = document.getElementById('memberSearch');
+    if (memberSearch && val.startsWith('member:') || val.length >= 3) {
+      switchSection('members');
+      memberSearch.value = val.replace('member:', '').trim();
+      renderMembers();
+    }
+  }
+});
+
 async function initialize() {
+  updateDateDisplay();
   try {
     const session = await request('/api/auth/me');
     csrfToken = session.csrf_token;
     showAdmin(session.email);
     await loadDashboard();
+
+    // Check URL Hash for initial section
+    if (window.location.hash) {
+      const initialSection = window.location.hash.replace('#', '');
+      if (document.getElementById(`view-${initialSection}`)) {
+        switchSection(initialSection);
+      }
+    }
   } catch {
     showLogin();
   }

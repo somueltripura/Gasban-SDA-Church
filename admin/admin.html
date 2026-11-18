@@ -4,18 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="api-base" content="">
-  <meta name="description" content="Gasban SDA Church moderator dashboard">
+  <meta name="description" content="Gasban SDA Church - Modern Admin Dashboard">
   <title>Admin Dashboard | Gasban SDA Church</title>
+  
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  
   <link rel="stylesheet" href="admin.css">
   <script src="admin.js" defer></script>
 </head>
 <body>
+
+  <!-- ========================================================================
+       1. Login Screen
+       ======================================================================== -->
   <main id="loginView" class="login-layout">
     <section class="login-card" aria-labelledby="loginTitle">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../frontend/index.html">
         <span class="brand-mark" aria-hidden="true">✝</span>
         <span><strong>Gasban SDA Church</strong><small>Moderator access</small></span>
       </a>
@@ -24,110 +32,929 @@
       <p class="muted">Only authorized moderators can access this panel.</p>
       <form id="loginForm">
         <label for="loginEmail">Email</label>
-        <input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="254">
+        <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="Enter your username" required maxlength="254">
         <label for="loginPassword">Password</label>
-        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
         <p id="loginError" class="form-error" role="alert" hidden></p>
         <button class="button button-primary button-wide" type="submit">Log In</button>
       </form>
-      <a class="back-link" href="../index.html">← Back to Website</a>
+      <a class="back-link" href="../frontend/index.html">← Back to Website</a>
     </section>
   </main>
 
+  <!-- ========================================================================
+       2. Admin Dashboard Application
+       ======================================================================== -->
   <div id="adminApp" class="admin-layout" hidden>
+    
+    <!-- Sidebar Navigation -->
     <aside id="sidebar" class="sidebar">
-      <a class="brand" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">✝</span>
-        <span><strong>Gasban SDA Church</strong><small>Moderator panel</small></span>
-      </a>
-      <button id="sidebarClose" class="sidebar-close icon-button mobile-only" type="button" aria-label="মেনু বন্ধ করুন" title="মেনু বন্ধ করুন">✕</button>
-      <p class="sidebar-label">Content Management</p>
+      <div class="sidebar-header">
+        <a class="sidebar-brand" href="../frontend/index.html">
+          <div class="sidebar-brand-mark">✝</div>
+          <div class="sidebar-brand-info">
+            <h2>Gasban SDA Church</h2>
+            <span>Admin Panel</span>
+          </div>
+        </a>
+        <button id="sidebarClose" class="sidebar-close mobile-only" type="button" aria-label="মেনু বন্ধ করুন">✕</button>
+      </div>
+
       <nav class="side-nav" aria-label="অ্যাডমিন নেভিগেশন">
-        <a class="side-link" href="#overviewSection" data-section="overview"><span aria-hidden="true">▦</span> ড্যাশবোর্ড</a>
-        <a class="side-link active" href="#membersSection" data-section="members"><span aria-hidden="true">♙</span> সদস্যবৃন্দ</a>
+        <!-- Dashboard Item (Active by default) -->
+        <a class="side-link active" href="#dashboard" data-section="dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <!-- Section 1: Website Content -->
+        <div class="nav-group-title">WEBSITE CONTENT</div>
+        
+        <a class="side-link" href="#homepage" data-section="homepage">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Homepage Content</span>
+        </a>
+        
+        <a class="side-link" href="#pages" data-section="pages">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Pages Management</span>
+        </a>
+        
+        <a class="side-link" href="#media" data-section="media">
+          <i class="fa-solid fa-images"></i>
+          <span>Media / Image Library</span>
+        </a>
+        
+        <a class="side-link" href="#events" data-section="events">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Events Management</span>
+        </a>
+        
+        <a class="side-link" href="#announcements" data-section="announcements">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Announcements</span>
+        </a>
+
+        <!-- Section 2: Church Information -->
+        <div class="nav-group-title">CHURCH INFORMATION</div>
+        
+        <a class="side-link" href="#members" data-section="members">
+          <i class="fa-solid fa-users"></i>
+          <span>Members</span>
+        </a>
+        
+        <a class="side-link" href="#worship" data-section="worship">
+          <i class="fa-solid fa-church"></i>
+          <span>Worship Schedule</span>
+        </a>
+
+        <!-- Section 3: Settings -->
+        <div class="nav-group-title">SETTINGS</div>
+        
+        <a class="side-link" href="#settings" data-section="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Website Settings</span>
+        </a>
+        
+        <a class="side-link" href="#profile" data-section="profile">
+          <i class="fa-solid fa-user-shield"></i>
+          <span>My Profile</span>
+        </a>
+        
+        <button id="logoutButton" class="side-link logout-btn" type="button">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
       </nav>
-      <div class="sidebar-bottom">
-        <a class="side-link" href="../index.html" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> ওয়েবসাইট দেখুন</a>
-        <button id="logoutButton" class="side-link logout-button" type="button"><span aria-hidden="true">⇥</span> লগআউট</button>
+
+      <!-- Sidebar Scenic Footer Graphic -->
+      <div class="sidebar-footer">
+        <svg class="sidebar-footer-svg" viewBox="0 0 200 60" width="100%" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 60 Q 60 25 100 40 T 200 60 Z" fill="#ffffff" />
+          <path d="M100 18 L100 42 M94 25 L106 25" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+          <circle cx="50" cy="38" r="6" fill="#ffffff" />
+          <circle cx="150" cy="42" r="5" fill="#ffffff" />
+        </svg>
+        <p class="sidebar-motto">Together in Christ</p>
       </div>
     </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop mobile-only" aria-hidden="true"></div>
 
+    <!-- Main Workspace -->
     <section class="workspace">
+      
+      <!-- Top Navigation Header -->
       <header class="topbar">
-        <button id="sidebarToggle" class="icon-button mobile-only" type="button" aria-label="নেভিগেশন খুলুন" aria-expanded="false">☰</button>
-        <div>
-          <p class="eyebrow">GASBAN SDA CHURCH</p>
-          <h1 id="pageTitle">সদস্যবৃন্দ</h1>
+        <div class="topbar-left">
+          <button id="sidebarToggle" class="icon-button mobile-only" type="button" aria-label="নেভিগেশন খুলুন" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-search">
+            <label class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="globalSearchInput" placeholder="Search here..." aria-label="সার্চ করুন">
+            </label>
+          </div>
         </div>
-        <span id="moderatorEmail" class="moderator-email"></span>
+
+        <div class="topbar-right">
+          <!-- Notification Bell -->
+          <button class="topbar-icon-btn" type="button" title="নোটিফিকেশন" aria-label="নোটিফিকেশন">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge">2</span>
+          </button>
+
+          <!-- User Profile -->
+          <div class="user-profile-widget">
+            <img class="user-avatar" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='40' fill='%23183D2C'/><text x='40' y='52' text-anchor='middle' font-size='36' fill='%23FAF4E8'>✝</text></svg>" alt="Admin Avatar">
+            <div class="user-info">
+              <span class="user-name">Admin User</span>
+              <span id="moderatorEmail" class="moderator-email">admin@gasban.church</span>
+            </div>
+          </div>
+        </div>
       </header>
 
+      <!-- Main Content Container -->
       <main class="content">
-        <section id="overviewSection" class="stats-grid" aria-label="সারসংক্ষেপ">
-          <article class="stat-card"><span class="stat-icon green">♙</span><div><p>মোট সদস্য</p><strong id="memberCount">—</strong></div></article>
-          <article class="stat-card"><span class="stat-icon gold">✝</span><div><p>পালক</p><strong id="pastorCount">—</strong></div></article>
-          <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>ক্যাটাগরি</p><strong id="categoryCount">—</strong></div></article>
+        
+        <!-- Error Banner (Preserved for compatibility) -->
+        <p id="loadError" class="notice notice-error" role="alert" hidden></p>
+        
+        <!-- Hidden elements for backward compatibility with existing stats logic -->
+        <span id="pastorCount" style="display: none;">1</span>
+        <span id="categoryCount" style="display: none;">2</span>
+
+        <!-- ==================================================================
+             VIEW 1: DASHBOARD (Active by default)
+             ================================================================== -->
+        <section id="view-dashboard" class="admin-view" aria-label="Dashboard Overview">
+          
+          <!-- Welcome Banner -->
+          <div class="welcome-banner">
+            <div class="welcome-info">
+              <div class="welcome-leaf-icon">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <div>
+                <h2>Welcome to Gasban SDA Church Admin Panel</h2>
+                <p>Manage your church website content easily and efficiently.</p>
+              </div>
+            </div>
+            <div class="today-date-badge">
+              <i class="fa-regular fa-calendar"></i>
+              <span id="currentDateText">Today: Saturday, April 26, 2025</span>
+            </div>
+          </div>
+
+          <!-- Top 4 Stat Cards -->
+          <div class="stat-cards-grid">
+            <!-- 1. Total Members -->
+            <div class="stat-box">
+              <div class="stat-box-icon green">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="stat-box-info">
+                <strong id="memberCount">127</strong>
+                <p>Total Members</p>
+              </div>
+              <span class="stat-trend up">
+                <i class="fa-solid fa-arrow-up"></i> 5%
+              </span>
+            </div>
+
+            <!-- 2. Total Pages -->
+            <div class="stat-box">
+              <div class="stat-box-icon blue">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <div class="stat-box-info">
+                <strong id="pageCount">12</strong>
+                <p>Total Pages</p>
+              </div>
+              <span class="stat-trend neutral">
+                <i class="fa-solid fa-arrow-up"></i> 0%
+              </span>
+            </div>
+
+            <!-- 3. Total Events -->
+            <div class="stat-box">
+              <div class="stat-box-icon gold">
+                <i class="fa-regular fa-calendar-days"></i>
+              </div>
+              <div class="stat-box-info">
+                <strong id="eventCount">8</strong>
+                <p>Total Events</p>
+              </div>
+              <span class="stat-trend up">
+                <i class="fa-solid fa-arrow-up"></i> 1%
+              </span>
+            </div>
+
+            <!-- 4. Gallery Images -->
+            <div class="stat-box">
+              <div class="stat-box-icon darkgreen">
+                <i class="fa-regular fa-images"></i>
+              </div>
+              <div class="stat-box-info">
+                <strong id="galleryCount">246</strong>
+                <p>Gallery Images</p>
+              </div>
+              <span class="stat-trend up">
+                <i class="fa-solid fa-arrow-up"></i> 3%
+              </span>
+            </div>
+          </div>
+
+          <!-- Middle Grid: Website Overview Chart & Quick Actions -->
+          <div class="middle-grid">
+            
+            <!-- Left: Website Overview Chart -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fa-solid fa-chart-simple" style="color: var(--forest-green);"></i>
+                  Website Overview
+                </h3>
+                <div class="card-header-actions">
+                  <select class="chart-select" aria-label="সময়সীমা নির্বাচন করুন">
+                    <option>Last 30 Days</option>
+                    <option>Last 7 Days</option>
+                    <option>This Year</option>
+                  </select>
+                  <div class="chart-legend">
+                    <span><span class="legend-dot green"></span> Visitors</span>
+                    <span><span class="legend-dot gold"></span> Page Views</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- High-Performance Lightweight Native SVG Chart -->
+              <div class="chart-container">
+                <svg class="chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+                  <defs>
+                    <!-- Green Gradient for Visitors -->
+                    <linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#183D2C" stop-opacity="0.25"/>
+                      <stop offset="100%" stop-color="#183D2C" stop-opacity="0.0"/>
+                    </linearGradient>
+                    <!-- Gold Gradient for Page Views -->
+                    <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#DCA52A" stop-opacity="0.30"/>
+                      <stop offset="100%" stop-color="#DCA52A" stop-opacity="0.0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Horizontal Dotted Grid Lines -->
+                  <line x1="45" y1="30" x2="580" y2="30" stroke="#eff3f0" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="45" y1="75" x2="580" y2="75" stroke="#eff3f0" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="45" y1="120" x2="580" y2="120" stroke="#eff3f0" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="45" y1="165" x2="580" y2="165" stroke="#eff3f0" stroke-width="1" stroke-dasharray="4 4" />
+
+                  <!-- Y-Axis Labels -->
+                  <text x="15" y="34" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">150</text>
+                  <text x="15" y="79" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">100</text>
+                  <text x="22" y="124" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">50</text>
+                  <text x="28" y="169" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">0</text>
+
+                  <!-- Page Views Area Fill (Gold) -->
+                  <path d="M 50 110 C 110 65, 170 75, 230 80 C 290 85, 340 50, 400 95 C 460 90, 520 85, 570 45 L 570 165 L 50 165 Z" fill="url(#goldGradient)" />
+
+                  <!-- Visitors Area Fill (Green) -->
+                  <path d="M 50 140 C 110 115, 170 120, 230 118 C 290 115, 340 95, 400 135 C 460 125, 520 128, 570 85 L 570 165 L 50 165 Z" fill="url(#greenGradient)" />
+
+                  <!-- Page Views Line (Golden Yellow) -->
+                  <path d="M 50 110 C 110 65, 170 75, 230 80 C 290 85, 340 50, 400 95 C 460 90, 520 85, 570 45" fill="none" stroke="#DCA52A" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Visitors Line (Forest Green) -->
+                  <path d="M 50 140 C 110 115, 170 120, 230 118 C 290 115, 340 95, 400 135 C 460 125, 520 128, 570 85" fill="none" stroke="#183D2C" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Golden Dots with White Fill -->
+                  <circle cx="50" cy="110" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="140" cy="70" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="230" cy="80" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="310" cy="65" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="400" cy="95" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="485" cy="88" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+                  <circle cx="570" cy="45" r="4.5" fill="#ffffff" stroke="#DCA52A" stroke-width="2.5" />
+
+                  <!-- Green Dots with White Fill -->
+                  <circle cx="50" cy="140" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="140" cy="118" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="230" cy="118" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="310" cy="105" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="400" cy="135" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="485" cy="127" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+                  <circle cx="570" cy="85" r="4.5" fill="#ffffff" stroke="#183D2C" stroke-width="2.5" />
+
+                  <!-- X-Axis Labels -->
+                  <text x="45" y="190" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">Apr 20</text>
+                  <text x="210" y="190" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">Apr 22</text>
+                  <text x="380" y="190" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">Apr 24</text>
+                  <text x="545" y="190" font-size="11" fill="#8e9f95" font-family="Inter, sans-serif">Apr 26</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right: Quick Actions Grid -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fa-solid fa-bolt" style="color: var(--gold);"></i>
+                  Quick Actions
+                </h3>
+              </div>
+
+              <div class="quick-actions-grid">
+                <!-- Action 1: Create Page -->
+                <button class="quick-action-btn" type="button" data-action="pages">
+                  <div class="qa-icon-wrap green">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                  </div>
+                  <strong>Create Page</strong>
+                  <span>নতুন পেজ তৈরি করুন</span>
+                </button>
+
+                <!-- Action 2: Add Event -->
+                <button class="quick-action-btn" type="button" data-action="events">
+                  <div class="qa-icon-wrap darkgreen">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                  </div>
+                  <strong>Add Event</strong>
+                  <span>নতুন অনুষ্ঠান যুক্ত করুন</span>
+                </button>
+
+                <!-- Action 3: Upload Image -->
+                <button class="quick-action-btn" type="button" data-action="media">
+                  <div class="qa-icon-wrap teal">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                  </div>
+                  <strong>Upload Image</strong>
+                  <span>ছবি আপলোড করুন</span>
+                </button>
+
+                <!-- Action 4: Edit Homepage -->
+                <button class="quick-action-btn" type="button" data-action="homepage">
+                  <div class="qa-icon-wrap forest">
+                    <i class="fa-solid fa-sliders"></i>
+                  </div>
+                  <strong>Edit Homepage</strong>
+                  <span>হোমপেজ আপডেট করুন</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Upcoming Events, Recent Activities & Website Status -->
+          <div class="bottom-grid">
+            
+            <!-- Column 1: Upcoming Events -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fa-regular fa-calendar" style="color: var(--forest-green);"></i>
+                  Upcoming Events
+                </h3>
+                <a href="#events" class="card-link" data-section-trigger="events">View All →</a>
+              </div>
+
+              <div class="events-list">
+                <!-- Event 1 -->
+                <div class="event-item">
+                  <img class="event-thumb" src="../frontend/assets/images/sabbath-worship.jpg" alt="Sabbath Worship" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>⛪</text></svg>'">
+                  <div class="event-details">
+                    <h4 class="event-title">Sabbath Worship</h4>
+                    <p class="event-time">Sat, Apr 26, 2025 • 10:00 AM</p>
+                  </div>
+                  <span class="status-badge upcoming">Upcoming</span>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-item">
+                  <img class="event-thumb" src="../frontend/assets/images/youth-ministry.jpg" alt="Youth Program" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>👥</text></svg>'">
+                  <div class="event-details">
+                    <h4 class="event-title">Youth Program</h4>
+                    <p class="event-time">Sun, Apr 27, 2025 • 4:00 PM</p>
+                  </div>
+                  <span class="status-badge upcoming">Upcoming</span>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="event-item">
+                  <img class="event-thumb" src="../frontend/assets/images/hero-church.jpg" alt="Community Meeting" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>🌿</text></svg>'">
+                  <div class="event-details">
+                    <h4 class="event-title">Community Meeting</h4>
+                    <p class="event-time">Mon, Apr 28, 2025 • 6:00 PM</p>
+                  </div>
+                  <span class="status-badge upcoming">Upcoming</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Recent Activities -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fa-solid fa-clock-rotate-left" style="color: var(--forest-green);"></i>
+                  Recent Activities
+                </h3>
+                <a href="#activities" class="card-link">View All →</a>
+              </div>
+
+              <div class="activities-list">
+                <!-- Activity 1 -->
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <i class="fa-solid fa-pen"></i>
+                  </div>
+                  <div class="activity-info">
+                    <strong>Homepage content updated</strong>
+                    <small>2 hours ago</small>
+                  </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <i class="fa-solid fa-image"></i>
+                  </div>
+                  <div class="activity-info">
+                    <strong>New image uploaded</strong>
+                    <small>3 hours ago</small>
+                  </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <i class="fa-regular fa-calendar-check"></i>
+                  </div>
+                  <div class="activity-info">
+                    <strong>Event "Sabbath Worship" added</strong>
+                    <small>5 hours ago</small>
+                  </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-item">
+                  <div class="activity-icon-wrap">
+                    <i class="fa-regular fa-file-lines"></i>
+                  </div>
+                  <div class="activity-info">
+                    <strong>New page "Our Ministries" created</strong>
+                    <small>1 day ago</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 3: Website Status -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>
+                  <i class="fa-solid fa-globe" style="color: var(--forest-green);"></i>
+                  Website Status
+                </h3>
+              </div>
+
+              <div class="status-card-body">
+                <div class="status-check-circle">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <h4>Website is Online</h4>
+                <p>Last updated: 2 hours ago</p>
+                <a href="../frontend/index.html" target="_blank" rel="noopener" class="btn-view-site">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  View Website
+                </a>
+              </div>
+            </div>
+
+          </div>
         </section>
 
-        <section id="membersSection" class="panel" aria-labelledby="membersTitle">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">ডিরেক্টরি</p>
-              <h2 id="membersTitle">চার্চ সদস্য তালিকা</h2>
-              <p class="muted">সদস্যের তথ্য ও ছবি যোগ, সম্পাদনা বা মুছে ফেলুন।</p>
+        <!-- ==================================================================
+             VIEW 2: MEMBERS DIRECTORY (Existing Functionality Preserved!)
+             ================================================================== -->
+        <section id="view-members" class="admin-view" hidden aria-label="Members Directory">
+          <section id="membersSection" class="panel" aria-labelledby="membersTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ডিরেক্টরি</p>
+                <h2 id="membersTitle">চার্চ সদস্য তালিকা</h2>
+                <p class="muted">সদস্যের তথ্য ও ছবি যোগ, সম্পাদনা বা মুছে ফেলুন।</p>
+              </div>
+              <button id="addMemberButton" class="button button-primary" type="button">
+                <i class="fa-solid fa-user-plus"></i> নতুন সদস্য
+              </button>
             </div>
-            <button id="addMemberButton" class="button button-primary" type="button"><span aria-hidden="true">＋</span> নতুন সদস্য</button>
-          </div>
-          <div class="toolbar">
-            <label class="search-box">
-              <span aria-hidden="true">⌕</span>
-              <input id="memberSearch" type="search" placeholder="নাম, ফোন বা ক্যাটাগরি খুঁজুন" aria-label="সদস্য খুঁজুন">
-            </label>
-            <button id="refreshButton" class="button button-secondary" type="button">↻ <span>রিফ্রেশ</span></button>
-          </div>
-          <p id="loadError" class="notice notice-error" role="alert" hidden></p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>সদস্য</th><th>ফোন</th><th>ক্যাটাগরি</th><th>চার্চ</th><th>অ্যাকশন</th></tr>
-              </thead>
-              <tbody id="memberRows"></tbody>
-            </table>
-            <div id="emptyState" class="empty-state" hidden>
-              <span aria-hidden="true">♙</span>
-              <h3>এখনো কোনো সদস্য যোগ করা হয়নি</h3>
-              <p>শুরু করতে “নতুন সদস্য” বাটনে ক্লিক করুন।</p>
+
+            <div class="toolbar">
+              <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="memberSearch" type="search" placeholder="নাম, ফোন বা ক্যাটাগরি খুঁজুন" aria-label="সদস্য খুঁজুন">
+              </label>
+              <button id="refreshButton" class="button button-secondary" type="button">
+                <i class="fa-solid fa-arrows-rotate"></i> <span>রিফ্রেশ</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>সদস্য</th>
+                    <th>ফোন</th>
+                    <th>ক্যাটাগরি</th>
+                    <th>চার্চ</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody id="memberRows"></tbody>
+              </table>
+
+              <div id="emptyState" class="empty-state" hidden>
+                <span aria-hidden="true">👥</span>
+                <h3>এখনো কোনো সদস্য যোগ করা হয়নি</h3>
+                <p>শুরু করতে “নতুন সদস্য” বাটনে ক্লিক করুন।</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 3: HOMEPAGE CONTENT
+             ================================================================== -->
+        <section id="view-homepage" class="admin-view" hidden aria-label="Homepage Content Management">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">কনটেন্ট ম্যানেজমেন্ট</p>
+                <h2>Homepage Content</h2>
+                <p class="muted">হিরো ব্যানার, স্লোগান, ওয়েলকাম মেসেজ ও নোটিশ টিকার আপডেট করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('হোমপেজ কনটেন্ট সেভ করার ফিচার চালু হচ্ছে...');">
+                <i class="fa-solid fa-floppy-disk"></i> পরিবর্তন সেভ করুন
+              </button>
+            </div>
+            <div style="padding: 24px;">
+              <div class="form-grid">
+                <label class="full-width">হিরো ব্যানার শিরোনাম (Hero Title)
+                  <input type="text" value="ঈশ্বরের ভালোবাসায় যুক্ত, বিশ্বাসে ও আশায় অটল থাকুন">
+                </label>
+                <label class="full-width">হিরো সাবটাইটেল (Hero Subtitle)
+                  <input type="text" value="গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী—শান্ত ও স্নিগ্ধ প্রাকৃতিক পাহাড়ি পরিবেশে জীবন্ত ঈশ্বরের উপাসনা।">
+                </label>
+                <label>সাব্বাথ ওয়েলকাম ব্যাজ টেক্সট
+                  <input type="text" value="✨ ৭ দিনের সাব্বাথ বিশ্রামবারে আপনার আগমন শুভ হোক">
+                </label>
+                <label>লাইভ স্ট্রিম ইউটিউব URL / আইডি
+                  <input type="text" placeholder="https://www.youtube.com/watch?v=...">
+                </label>
+              </div>
             </div>
           </div>
         </section>
+
+        <!-- ==================================================================
+             VIEW 4: PAGES MANAGEMENT
+             ================================================================== -->
+        <section id="view-pages" class="admin-view" hidden aria-label="Pages Management">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">পেজ ম্যানেজার</p>
+                <h2>Pages Management</h2>
+                <p class="muted">ওয়েবসাইটের বিভিন্ন পাতার তথ্য ও কনটেন্ট পরিচালনা করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('নতুন পেজ তৈরির ফিচার প্রস্তুত হচ্ছে...');">
+                <i class="fa-solid fa-plus"></i> নতুন পেজ
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>পেজের নাম</th>
+                    <th>ইউআরএল (Slug)</th>
+                    <th>স্ট্যাটাস</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>হোম (Home)</strong></td>
+                    <td>/</td>
+                    <td><span class="status-badge upcoming">প্রকাশিত (Published)</span></td>
+                    <td><button class="small-action" type="button" onclick="showToast('সম্পাদনা উইন্ডো আসছে...');">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>আমাদের সম্পর্কে (About Us)</strong></td>
+                    <td>/#about</td>
+                    <td><span class="status-badge upcoming">প্রকাশিত (Published)</span></td>
+                    <td><button class="small-action" type="button" onclick="showToast('সম্পাদনা উইন্ডো আসছে...');">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>সদস্য তালিকা (Member Directory)</strong></td>
+                    <td>/member.html</td>
+                    <td><span class="status-badge upcoming">প্রকাশিত (Published)</span></td>
+                    <td><button class="small-action" type="button" onclick="showToast('সম্পাদনা উইন্ডো আসছে...');">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>কার্যক্রম ও সংঘ (Ministries)</strong></td>
+                    <td>/#ministries</td>
+                    <td><span class="status-badge upcoming">প্রকাশিত (Published)</span></td>
+                    <td><button class="small-action" type="button" onclick="showToast('সম্পাদনা উইন্ডো আসছে...');">সম্পাদনা</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 5: MEDIA / IMAGE LIBRARY
+             ================================================================== -->
+        <section id="view-media" class="admin-view" hidden aria-label="Media Library">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">মিডিয়া সেন্টার</p>
+                <h2>Media / Image Library</h2>
+                <p class="muted">চার্চের ওয়েবসাইট ও ফটো গ্যালারির ছবি আপলোড ও ম্যানেজ করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('ছবি আপলোড উইন্ডো...');">
+                <i class="fa-solid fa-upload"></i> ছবি আপলোড
+              </button>
+            </div>
+            <div style="padding: 24px;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;">
+                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
+                  <img src="../frontend/assets/images/hero-church.jpg" alt="Hero Church" style="width: 100%; height: 120px; object-fit: cover;">
+                  <div style="padding: 10px; font-size: 11px;">
+                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">hero-church.jpg</strong>
+                    <span style="color: var(--text-muted);">Main Sanctuary</span>
+                  </div>
+                </div>
+                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
+                  <img src="../frontend/assets/images/sabbath-worship.jpg" alt="Sabbath Worship" style="width: 100%; height: 120px; object-fit: cover;">
+                  <div style="padding: 10px; font-size: 11px;">
+                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">sabbath-worship.jpg</strong>
+                    <span style="color: var(--text-muted);">Worship Hall</span>
+                  </div>
+                </div>
+                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
+                  <img src="../frontend/assets/images/youth-ministry.jpg" alt="Youth Ministry" style="width: 100%; height: 120px; object-fit: cover;">
+                  <div style="padding: 10px; font-size: 11px;">
+                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">youth-ministry.jpg</strong>
+                    <span style="color: var(--text-muted);">AY Program</span>
+                  </div>
+                </div>
+                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
+                  <img src="../frontend/assets/images/children-ministry.jpg" alt="Children Ministry" style="width: 100%; height: 120px; object-fit: cover;">
+                  <div style="padding: 10px; font-size: 11px;">
+                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">children-ministry.jpg</strong>
+                    <span style="color: var(--text-muted);">Sabbath School</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 6: EVENTS MANAGEMENT
+             ================================================================== -->
+        <section id="view-events" class="admin-view" hidden aria-label="Events Management">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">অনুষ্ঠান ও ক্যালেন্ডার</p>
+                <h2>Events Management</h2>
+                <p class="muted">আসন্ন বিশেষ সাব্বাথ, কনফারেন্স ও অনুষ্ঠানসমূহ পরিচালনা করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('নতুন ইভেন্ট তৈরির ফর্ম...');">
+                <i class="fa-solid fa-plus"></i> নতুন অনুষ্ঠান যুক্ত করুন
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>অনুষ্ঠানের নাম</th>
+                    <th>তারিখ ও সময়</th>
+                    <th>স্থান</th>
+                    <th>স্ট্যাটাস</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>সাব্বাথ বিশেষ আরাধনা (Sabbath Worship)</strong></td>
+                    <td>প্রতি শনিবার • সকাল ১০:০০</td>
+                    <td>মূল চার্চ ভবন</td>
+                    <td><span class="status-badge upcoming">নিয়মিত</span></td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>যুব সংঘ বিশেষ সমাবেশ (Youth Rally)</strong></td>
+                    <td>রবিবার, এপ্রিল ২৭ • বিকাল ৪:০০</td>
+                    <td>চার্চ মাঠ ও হলরুম</td>
+                    <td><span class="status-badge upcoming">আসন্ন</span></td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>কমিউনিটি ও সমাজসেবা সভা</strong></td>
+                    <td>সোমবার, এপ্রিল ২৮ • সন্ধ্যা ৬:০০</td>
+                    <td>কমিউনিটি সেন্টার</td>
+                    <td><span class="status-badge upcoming">আসন্ন</span></td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 7: ANNOUNCEMENTS
+             ================================================================== -->
+        <section id="view-announcements" class="admin-view" hidden aria-label="Announcements">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">বিজ্ঞপ্তি ও নোটিশ</p>
+                <h2>Announcements & Notices</h2>
+                <p class="muted">ওয়েবসাইটের স্ক্রলিং নোটিশ বার ও বিশেষ ঘোষণা পরিচালনা করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('নোটিশ আপডেট হয়েছে...');">
+                <i class="fa-solid fa-check"></i> নোটিশ আপডেট করুন
+              </button>
+            </div>
+            <div style="padding: 24px;">
+              <label class="full-width" style="display: flex; flex-direction: column; gap: 8px;">
+                <strong>স্ক্রলিং নোটিশ বারের টেক্সট (Notice Ticker)</strong>
+                <textarea rows="4" style="width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 13px;">✝️ গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চে আপনাকে স্বাগতম! • 🕊️ প্রতি শনিবার সকাল ৯:১৫ মিনিটে শাবার স্কুল এবং সকাল ১০:৩০ মিনিটে প্রধান আরাধনা অনুষ্ঠিত হয়। • 📖 পবিত্র সাব্বাথ পালন করুন এবং ঈশ্বরের অনুগ্রহে ধন্য হোন। • 🙏 যেকোনো প্রার্থনার আবেদনের জন্য যোগাযোগ করুন।</textarea>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 8: WORSHIP SCHEDULE
+             ================================================================== -->
+        <section id="view-worship" class="admin-view" hidden aria-label="Worship Schedule">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">উপাসনা সেবা</p>
+                <h2>Worship Schedule</h2>
+                <p class="muted">শনিবার ও সপ্তাহের অন্যান্য নিয়মিত উপাসনার সময়সূচী এডিট করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('সময়সূচী সেভ করার ফিচার...');">
+                <i class="fa-solid fa-plus"></i> নতুন সময়সূচী
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>সেবার নাম</th>
+                    <th>দিন ও সময়</th>
+                    <th>স্থান</th>
+                    <th>অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>সাব্বাথ স্কুল (Sabbath School)</strong></td>
+                    <td>প্রতি শনিবার | সকাল ৯:৩০ - ১০:৪৫</td>
+                    <td>মূল হলরুম ও শ্রেণি কক্ষ</td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>প্রধান আরাধনা (Divine Service)</strong></td>
+                    <td>প্রতি শনিবার | সকাল ১১:০০ - ১২:৩০</td>
+                    <td>চার্চের মূল স্যাংকচুয়ারি</td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>যুব সংঘ সভা (AY Ministry)</strong></td>
+                    <td>প্রতি শনিবার | বিকাল ৩:৩০ - ৫:০০</td>
+                    <td>চার্চ প্রাঙ্গণ ও হলরুম</td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>পারিবারিক প্রার্থনা সভা (Midweek Prayer)</strong></td>
+                    <td>প্রতি বুধবার | সন্ধ্যা ৭:০০ - ৮:০০</td>
+                    <td>সদস্যদের বাসভবন / অনলাইন</td>
+                    <td><button class="small-action" type="button">সম্পাদনা</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 9: WEBSITE SETTINGS & PROFILE
+             ================================================================== -->
+        <section id="view-settings" class="admin-view" hidden aria-label="Website Settings">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">সেটিংস</p>
+                <h2>Website & Church Settings</h2>
+                <p class="muted">চার্চের নাম, যোগাযোগ নম্বর, ইমেইল, ঠিকানা ও সোশ্যাল লিংক আপডেট করুন।</p>
+              </div>
+              <button class="button button-primary" type="button" onclick="showToast('সেটিংস সফলভাবে সংরক্ষিত হয়েছে...');">
+                <i class="fa-solid fa-floppy-disk"></i> সেটিংস সংরক্ষণ করুন
+              </button>
+            </div>
+            <div style="padding: 24px;">
+              <div class="form-grid">
+                <label>চার্চের নাম
+                  <input type="text" value="Gasban SDA Church">
+                </label>
+                <label>ফোন নম্বর
+                  <input type="text" value="+৮৮০ ১৭০০-০০০০০০">
+                </label>
+                <label>অফিসিয়াল ইমেইল
+                  <input type="email" value="gasbansdachurch@gmail.com">
+                </label>
+                <label>ঠিকানা
+                  <input type="text" value="গাছবান, খাগড়াছড়ি সদর, পার্বত্য খাগড়াছড়ি">
+                </label>
+                <label class="full-width">ফেসবুক পেজ লিংক
+                  <input type="url" value="https://facebook.com">
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </section>
   </div>
 
+  <!-- ========================================================================
+       3. Member Edit / Create Dialog (Modal - Preserved functionality)
+       ======================================================================== -->
   <dialog id="memberDialog" class="member-dialog">
     <form id="memberForm" class="dialog-form">
       <div class="dialog-heading">
-        <div><p class="eyebrow">সদস্য ডিরেক্টরি</p><h2 id="dialogTitle">নতুন সদস্য</h2></div>
+        <div>
+          <p class="eyebrow">সদস্য ডিরেক্টরি</p>
+          <h2 id="dialogTitle">নতুন সদস্য</h2>
+        </div>
         <button id="closeDialogButton" class="icon-button" type="button" aria-label="বন্ধ করুন">×</button>
       </div>
+
       <div class="form-grid">
-        <label>পূর্ণ নাম <span>*</span><input name="name" required maxlength="120" autocomplete="name"></label>
-        <label>ফোন নম্বর <span>*</span><input name="phone" required maxlength="40" type="tel" autocomplete="tel"></label>
-        <label>লিঙ্গ
-          <select name="gender"><option value="Male">পুরুষ</option><option value="Female">মহিলা</option><option value="Other">অন্যান্য</option></select>
+        <label>পূর্ণ নাম <span>*</span>
+          <input name="name" required maxlength="120" autocomplete="name" placeholder="সদস্যের নাম লিখুন">
         </label>
-        <label>ক্যাটাগরি<input name="category" value="Church Member" maxlength="80" required></label>
-        <label class="full-width">চার্চের নাম<input name="church_name" value="Gasban SDA Church" maxlength="120" required></label>
+        
+        <label>ফোন নম্বর <span>*</span>
+          <input name="phone" required maxlength="40" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+        </label>
+        
+        <label>লিঙ্গ
+          <select name="gender">
+            <option value="Male">পুরুষ (Male)</option>
+            <option value="Female">মহিলা (Female)</option>
+            <option value="Other">অন্যান্য (Other)</option>
+          </select>
+        </label>
+        
+        <label>ক্যাটাগরি
+          <input name="category" value="Church Member" maxlength="80" required>
+        </label>
+        
+        <label class="full-width">চার্চের নাম
+          <input name="church_name" value="Gasban SDA Church" maxlength="120" required>
+        </label>
+        
         <label class="full-width upload-label">প্রোফাইল ছবি
           <input id="photoInput" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
           <small>JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</small>
         </label>
+        
         <div id="photoPreview" class="photo-preview full-width" hidden></div>
-        <label id="removePhotoField" class="check-label full-width" hidden><input name="remove_photo" type="checkbox" value="true"> বর্তমান ছবি সরিয়ে দিন</label>
-        <label class="check-label full-width"><input name="is_pastor" type="checkbox" value="true"> পালক হিসেবে চিহ্নিত করুন (তালিকার শুরুতে দেখাবে)</label>
+        
+        <label id="removePhotoField" class="check-label full-width" hidden>
+          <input name="remove_photo" type="checkbox" value="true"> বর্তমান ছবি সরিয়ে দিন
+        </label>
+        
+        <label class="check-label full-width">
+          <input name="is_pastor" type="checkbox" value="true"> পালক হিসেবে চিহ্নিত করুন (তালিকার শুরুতে দেখাবে)
+        </label>
       </div>
+
       <p id="formError" class="form-error" role="alert" hidden></p>
+      
       <div class="dialog-actions">
         <button id="cancelDialogButton" class="button button-secondary" type="button">বাতিল</button>
         <button id="saveMemberButton" class="button button-primary" type="submit">সেভ করুন</button>
@@ -135,6 +962,10 @@
     </form>
   </dialog>
 
+  <!-- ========================================================================
+       4. Floating Notification Toast
+       ======================================================================== -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
