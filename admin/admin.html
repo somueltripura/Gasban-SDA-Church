@@ -1593,7 +1593,7 @@ tbody tr:hover {
        ======================================================================== -->
   <main id="loginView" class="login-layout">
     <section class="login-card" aria-labelledby="loginTitle">
-      <a class="brand" href="../frontend/index.html">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">✝</span>
         <span><strong>Gasban SDA Church</strong><small>Moderator access</small></span>
       </a>
@@ -1602,13 +1602,13 @@ tbody tr:hover {
       <p class="muted">Only authorized moderators can access this panel.</p>
       <form id="loginForm">
         <label for="loginEmail">Email</label>
-        <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="Enter your username" required maxlength="254">
+        <input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="254">
         <label for="loginPassword">Password</label>
-        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
         <p id="loginError" class="form-error" role="alert" hidden></p>
         <button class="button button-primary button-wide" type="submit">Log In</button>
       </form>
-      <a class="back-link" href="../frontend/index.html">← Back to Website</a>
+      <a class="back-link" href="/">← Back to Website</a>
     </section>
   </main>
 
@@ -1620,7 +1620,7 @@ tbody tr:hover {
     <!-- Sidebar Navigation -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-header">
-        <a class="sidebar-brand" href="../frontend/index.html">
+        <a class="sidebar-brand" href="/">
           <div class="sidebar-brand-mark">✝</div>
           <div class="sidebar-brand-info">
             <h2>Gasban SDA Church</h2>
@@ -1738,9 +1738,9 @@ tbody tr:hover {
 
           <!-- User Profile -->
           <div class="user-profile-widget">
-            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="../frontend/assets/images/pastor-elder.jpg" alt="Admin Avatar"><rect width='80' height='80' rx='40' fill='%23183D2C'/><text x='40' y='52' text-anchor='middle' font-size='36' fill='%23FAF4E8'>✝</text></svg>" alt="Admin Avatar">
+            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="/assets/images/pastor-elder.jpg" onerror="if(this.src.indexOf('pastor-elder.jpg')!==-1 && this.src.indexOf('../')===-1){this.src='../frontend/assets/images/pastor-elder.jpg';}else{this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%23183D2C%22/><text x=%2240%22 y=%2253%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22%23FAF4E8%22>✝</text></svg>';}" alt="Admin Avatar">
             <div class="user-info">
-              <span class="user-name">Admin User</span>
+              <span class="user-name">Admin User <i class="fa-solid fa-angle-down" style="font-size:11px; margin-left:3px; color:var(--text-muted);" aria-hidden="true"></i></span>
               <span id="moderatorEmail" class="moderator-email">admin@gasban.church</span>
             </div>
           </div>
@@ -1993,7 +1993,7 @@ tbody tr:hover {
               <div class="events-list">
                 <!-- Event 1 -->
                 <div class="event-item">
-                  <img class="event-thumb" src="../frontend/assets/images/sabbath-worship.jpg" alt="Sabbath Worship" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>⛪</text></svg>'">
+                  <img class="event-thumb" src="/assets/images/sabbath-worship.jpg" alt="Sabbath Worship" onerror="if(this.src.indexOf('../')===-1){this.src='../frontend/assets/images/sabbath-worship.jpg';}else{this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>⛪</text></svg>';}">
                   <div class="event-details">
                     <h4 class="event-title">Sabbath Worship</h4>
                     <p class="event-time">Sat, Apr 26, 2025 • 10:00 AM</p>
@@ -2003,7 +2003,7 @@ tbody tr:hover {
 
                 <!-- Event 2 -->
                 <div class="event-item">
-                  <img class="event-thumb" src="../frontend/assets/images/youth-ministry.jpg" alt="Youth Program" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>👥</text></svg>'">
+                  <img class="event-thumb" src="/assets/images/youth-ministry.jpg" alt="Youth Program" onerror="if(this.src.indexOf('../')===-1){this.src='../frontend/assets/images/youth-ministry.jpg';}else{this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>👥</text></svg>';}">
                   <div class="event-details">
                     <h4 class="event-title">Youth Program</h4>
                     <p class="event-time">Sun, Apr 27, 2025 • 4:00 PM</p>
@@ -2013,7 +2013,7 @@ tbody tr:hover {
 
                 <!-- Event 3 -->
                 <div class="event-item">
-                  <img class="event-thumb" src="../frontend/assets/images/hero-church.jpg" alt="Community Meeting" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>🌿</text></svg>'">
+                  <img class="event-thumb" src="/assets/images/hero-church.jpg" alt="Community Meeting" onerror="if(this.src.indexOf('../')===-1){this.src='../frontend/assets/images/hero-church.jpg';}else{this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect width=\'40\' height=\'40\' fill=\'%23eaf2ec\'/><text x=\'20\' y=\'26\' font-size=\'18\' text-anchor=\'middle\'>🌿</text></svg>';}">
                   <div class="event-details">
                     <h4 class="event-title">Community Meeting</h4>
                     <p class="event-time">Mon, Apr 28, 2025 • 6:00 PM</p>
@@ -2095,7 +2095,7 @@ tbody tr:hover {
                 </div>
                 <h4>Website is Online</h4>
                 <p>Last updated: 2 hours ago</p>
-                <a href="../frontend/index.html" target="_blank" rel="noopener" class="btn-view-site">
+                <a href="/" target="_blank" rel="noopener" class="btn-view-site">
                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   View Website
                 </a>
