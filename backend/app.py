@@ -100,6 +100,27 @@ class Member(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class GalleryItem(Base):
+    __tablename__ = "gallery_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(150), nullable=False)
+    description: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    category: Mapped[str] = mapped_column(String(50), default="worship", nullable=False)
+    image_url: Mapped[str] = mapped_column(String(255), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class GalleryItemResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    description: str
+    category: str
+    image_url: str
+
+
 class LoginAttempt(Base):
     __tablename__ = "login_attempts"
 
@@ -321,6 +342,17 @@ async def lifespan(app: FastAPI):
             seed_data = json.loads(seed_file.read_text(encoding="utf-8"))
             db.add_all(Member(**record) for record in seed_data)
             db.commit()
+        if db.scalar(select(GalleryItem.id).limit(1)) is None:
+            default_gallery = [
+                {"title": "গাছবান এসডিএ চার্চ ভবন", "description": "প্রাকৃতিক স্নিগ্ধ পাহাড়ি পরিবেশ", "category": "worship", "image_url": "/assets/images/hero-church.jpg"},
+                {"title": "সাবাথ সকালের যৌথ আরাধনা", "description": "শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত", "category": "worship", "image_url": "/assets/images/sabbath-worship.jpg"},
+                {"title": "পাহাড়ি নদীতে পবিত্র বাপ্তিস্ম", "description": "খ্রিস্টে নবজন্ম ও বিশ্বাসের অঙ্গীকার", "category": "baptism", "image_url": "/assets/images/baptism-river.jpg"},
+                {"title": "যুব সংঘের উন্মুক্ত প্রাঙ্গণে স্তুতিগান", "description": "আনন্দ ও ঐক্যের বন্ধন", "category": "youth", "image_url": "/assets/images/youth-ministry.jpg"},
+                {"title": "শিশুদের সাবাথ স্কুল ও গল্প বলা", "description": "বাইবেল শিক্ষা ও রঙিন ছবি আঁকা", "category": "children", "image_url": "/assets/images/children-ministry.jpg"},
+                {"title": "পালকীয় শুভেচ্ছা ও বাইবেল আলোচনা", "description": "মমতাপূর্ণ খ্রিস্টীয় নেতৃত্ব", "category": "worship", "image_url": "/assets/images/pastor.png"},
+            ]
+            db.add_all(GalleryItem(**item) for item in default_gallery)
+            db.commit()
     try:
         yield
     finally:
@@ -436,6 +468,7 @@ def dashboard(admin: AdminRequired, db: DbSession):
         "members": db.scalar(select(func.count()).select_from(Member)) or 0,
         "pastors": db.scalar(select(func.count()).select_from(Member).where(Member.is_pastor.is_(True))) or 0,
         "categories": db.scalar(select(func.count(func.distinct(Member.category)))) or 0,
+        "gallery": db.scalar(select(func.count()).select_from(GalleryItem)) or 0,
     }
 
 
@@ -534,3 +567,50 @@ def delete_member(member_id: int, admin: AdminRequired, db: DbSession):
     if image and image.exists():
         image.unlink()
     return {"message": "Member deleted."}
+
+
+@app.get("/api/gallery", response_model=list[GalleryItemResponse])
+def get_gallery_items(db: DbSession):
+    return list(db.scalars(select(GalleryItem).order_by(GalleryItem.id.desc())))
+
+
+@app.post("/api/gallery", response_model=GalleryItemResponse, status_code=201)
+async def create_gallery_item(
+    admin: AdminRequired,
+    db: DbSession,
+    title: Annotated[str, Form(...)],
+    category: Annotated[str, Form(...)],
+    description: Annotated[str, Form()] = "",
+    file: Annotated[UploadFile, File()] = None,
+):
+    if not title.strip():
+        raise HTTPException(status_code=400, detail="Title is required.")
+    if not file or not file.filename:
+        raise HTTPException(status_code=400, detail="Image file is required.")
+    image_url = await store_image(file)
+    if not image_url:
+        raise HTTPException(status_code=400, detail="Failed to upload image.")
+    item = GalleryItem(
+        title=title.strip(),
+        category=category.strip().lower(),
+        description=description.strip(),
+        image_url=image_url,
+    )
+    db.add(item)
+    db.commit()
+    db.refresh(item)
+    return item
+
+
+@app.delete("/api/gallery/{item_id}")
+def delete_gallery_item(item_id: int, admin: AdminRequired, db: DbSession):
+    item = db.get(GalleryItem, item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Item not found.")
+    old_img = item.image_url
+    db.delete(item)
+    db.commit()
+    image = image_path(old_img)
+    if image and image.exists():
+        image.unlink()
+    return {"message": "Gallery item deleted."}

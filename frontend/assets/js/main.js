@@ -957,7 +957,47 @@ function initVideoPlayer() {
 /* ==========================================================================
    8. Gallery Filter & Lightbox Modal
    ========================================================================== */
+function syncDynamicGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+
+  try {
+    const saved = localStorage.getItem('gasban_gallery_items');
+    if (saved) {
+      const items = JSON.parse(saved);
+      const customItems = items.filter(item => typeof item.id === 'number' || !String(item.id).startsWith('def-'));
+      customItems.forEach(item => {
+        if (grid.querySelector(`[data-custom-id="${item.id}"]`)) return;
+
+        const el = document.createElement('div');
+        el.className = 'gallery-item';
+        el.dataset.category = item.category || 'worship';
+        el.dataset.customId = item.id;
+
+        const img = document.createElement('img');
+        img.src = item.image_url;
+        img.alt = item.title;
+        img.loading = 'lazy';
+
+        const overlay = document.createElement('div');
+        overlay.className = 'gallery-item-overlay';
+
+        const h4 = document.createElement('h4');
+        h4.textContent = item.title;
+
+        const span = document.createElement('span');
+        span.textContent = item.description || '';
+
+        overlay.append(h4, span);
+        el.append(img, overlay);
+        grid.prepend(el);
+      });
+    }
+  } catch {}
+}
+
 function initGallery() {
+  syncDynamicGallery();
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
   const modal = document.getElementById('lightboxModal');

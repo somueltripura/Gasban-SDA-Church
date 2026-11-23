@@ -179,7 +179,9 @@ async function loadDashboard() {
     const catEl = document.getElementById('categoryCount');
     if (catEl) catEl.textContent = stats.categories;
     renderMembers();
+    await loadGallery();
   } catch (error) {
+    await loadGallery();
     // If backend is not available (e.g. Live Server port 5500 or file://), keep mockup data intact
     if (window.location.port === '5500' || window.location.protocol === 'file:') {
       return;
@@ -464,6 +466,263 @@ document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
       memberSearch.value = val.replace('member:', '').trim();
       renderMembers();
     }
+  }
+});
+
+// ==========================================
+// Media & Gallery Management
+// ==========================================
+const DEFAULT_GALLERY = [
+  { id: 'def-1', title: 'গাছবান এসডিএ চার্চ ভবন', description: 'প্রাকৃতিক স্নিগ্ধ পাহাড়ি পরিবেশ', category: 'worship', image_url: '../assets/images/hero-church.jpg' },
+  { id: 'def-2', title: 'সাবাথ সকালের যৌথ আরাধনা', description: 'শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত', category: 'worship', image_url: '../assets/images/sabbath-worship.jpg' },
+  { id: 'def-3', title: 'পাহাড়ি নদীতে পবিত্র বাপ্তিস্ম', description: 'খ্রিস্টে নবজন্ম ও বিশ্বাসের অঙ্গীকার', category: 'baptism', image_url: '../assets/images/baptism-river.jpg' },
+  { id: 'def-4', title: 'যুব সংঘের উন্মুক্ত প্রাঙ্গণে স্তুতিগান', description: 'আনন্দ ও ঐক্যের বন্ধন', category: 'youth', image_url: '../assets/images/youth-ministry.jpg' },
+  { id: 'def-5', title: 'শিশুদের সাবাথ স্কুল ও গল্প বলা', description: 'বাইবেল শিক্ষা ও রঙিন ছবি আঁকা', category: 'children', image_url: '../assets/images/children-ministry.jpg' },
+  { id: 'def-6', title: 'পালকীয় শুভেচ্ছা ও বাইবেল আলোচনা', description: 'মমতাপূর্ণ খ্রিস্টীয় নেতৃত্ব', category: 'worship', image_url: '../assets/images/pastor.png' }
+];
+
+let galleryItems = [];
+
+const CATEGORY_NAMES = {
+  worship: 'উপাসনা',
+  baptism: 'বাপ্তিস্ম',
+  youth: 'যুব সংঘ',
+  children: 'শিশু'
+};
+
+async function loadGallery() {
+  try {
+    const data = await request('/api/gallery');
+    galleryItems = data && data.length ? data : getLocalGallery();
+  } catch {
+    galleryItems = getLocalGallery();
+  }
+  renderMediaGrid();
+  updateGalleryCount();
+}
+
+function getLocalGallery() {
+  try {
+    const saved = localStorage.getItem('gasban_gallery_items');
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  return [...DEFAULT_GALLERY];
+}
+
+function saveLocalGallery(items) {
+  try {
+    localStorage.setItem('gasban_gallery_items', JSON.stringify(items));
+  } catch {}
+}
+
+function updateGalleryCount() {
+  const gCountEl = document.getElementById('galleryCount');
+  if (gCountEl) {
+    gCountEl.textContent = galleryItems.length;
+  }
+}
+
+function renderMediaGrid() {
+  const grid = document.getElementById('mediaGrid');
+  if (!grid) return;
+  grid.replaceChildren();
+
+  if (!galleryItems.length) {
+    const empty = document.createElement('div');
+    empty.style.gridColumn = '1 / -1';
+    empty.style.textAlign = 'center';
+    empty.style.padding = '36px';
+    empty.style.color = 'var(--text-muted)';
+    empty.textContent = 'কোনো ছবি পাওয়া যায়নি। নতুন ছবি আপলোড করতে উপরের বাটনে ক্লিক করুন।';
+    grid.append(empty);
+    return;
+  }
+
+  galleryItems.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'media-card';
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'media-card-img-wrap';
+
+    const img = document.createElement('img');
+    img.className = 'media-card-img';
+    img.alt = item.title;
+    img.src = imageUrl(item.image_url);
+    img.onerror = () => {
+      img.src = item.image_url;
+      img.onerror = null;
+    };
+
+    const badge = document.createElement('span');
+    badge.className = 'media-badge';
+    badge.textContent = CATEGORY_NAMES[item.category] || item.category;
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'media-delete-btn';
+    delBtn.type = 'button';
+    delBtn.title = 'মুছে ফেলুন';
+    delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteGalleryItem(item.id);
+    });
+
+    imgWrap.append(img, badge, delBtn);
+
+    const body = document.createElement('div');
+    body.className = 'media-card-body';
+
+    const title = document.createElement('h4');
+    title.className = 'media-card-title';
+    title.textContent = item.title;
+
+    const desc = document.createElement('p');
+    desc.className = 'media-card-desc';
+    desc.textContent = item.description || '—';
+
+    body.append(title, desc);
+    card.append(imgWrap, body);
+    grid.append(card);
+  });
+}
+
+async function deleteGalleryItem(id) {
+  if (!confirm('আপনি কি নিশ্চিতভাবে এই ছবিটি মুছে ফেলতে চান?')) return;
+  try {
+    if (typeof id === 'number') {
+      await request(`/api/gallery/${id}`, { method: 'DELETE' });
+    }
+  } catch {}
+  galleryItems = galleryItems.filter(item => item.id !== id);
+  saveLocalGallery(galleryItems);
+  renderMediaGrid();
+  updateGalleryCount();
+  showToast('ছবি মুছে ফেলা হয়েছে।');
+}
+
+// Media Dialog & Form Bindings
+const mediaUploadDialog = document.getElementById('mediaUploadDialog');
+const mediaUploadForm = document.getElementById('mediaUploadForm');
+const openMediaDialogBtn = document.getElementById('openMediaDialogBtn');
+const closeMediaDialogBtn = document.getElementById('closeMediaDialogBtn');
+const cancelMediaDialogBtn = document.getElementById('cancelMediaDialogBtn');
+const mediaFileInput = document.getElementById('mediaFileInput');
+const mediaPhotoPreview = document.getElementById('mediaPhotoPreview');
+const mediaFormError = document.getElementById('mediaFormError');
+let mediaPreviewUrl = '';
+
+function openMediaUploadModal() {
+  mediaUploadForm?.reset();
+  if (mediaPhotoPreview) {
+    mediaPhotoPreview.replaceChildren();
+    mediaPhotoPreview.hidden = true;
+  }
+  if (mediaFormError) mediaFormError.hidden = true;
+  mediaUploadDialog?.showModal();
+}
+
+openMediaDialogBtn?.addEventListener('click', openMediaUploadModal);
+document.querySelector('[data-action="media"]')?.addEventListener('click', () => {
+  switchSection('media');
+  openMediaUploadModal();
+});
+
+closeMediaDialogBtn?.addEventListener('click', () => mediaUploadDialog?.close());
+cancelMediaDialogBtn?.addEventListener('click', () => mediaUploadDialog?.close());
+
+mediaFileInput?.addEventListener('change', () => {
+  const file = mediaFileInput.files?.[0];
+  if (!file) {
+    if (mediaPhotoPreview) {
+      mediaPhotoPreview.replaceChildren();
+      mediaPhotoPreview.hidden = true;
+    }
+    return;
+  }
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+    mediaFileInput.value = '';
+    if (mediaFormError) {
+      mediaFormError.textContent = 'JPG, PNG বা WebP ছবি দিন (সর্বোচ্চ ৫ MB)।';
+      mediaFormError.hidden = false;
+    }
+    if (mediaPhotoPreview) {
+      mediaPhotoPreview.replaceChildren();
+      mediaPhotoPreview.hidden = true;
+    }
+    return;
+  }
+  if (mediaFormError) mediaFormError.hidden = true;
+  if (mediaPreviewUrl) URL.revokeObjectURL(mediaPreviewUrl);
+  mediaPreviewUrl = URL.createObjectURL(file);
+  const previewImg = document.createElement('img');
+  previewImg.src = mediaPreviewUrl;
+  previewImg.style.width = '120px';
+  previewImg.style.height = '80px';
+  previewImg.style.objectFit = 'cover';
+  previewImg.style.borderRadius = '8px';
+  previewImg.style.border = '1px solid var(--line)';
+  if (mediaPhotoPreview) {
+    mediaPhotoPreview.replaceChildren(previewImg);
+    mediaPhotoPreview.hidden = false;
+  }
+});
+
+mediaUploadForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const file = mediaFileInput.files?.[0];
+  if (!file) return;
+
+  const saveBtn = document.getElementById('saveMediaButton');
+  if (saveBtn) saveBtn.disabled = true;
+
+  const title = document.getElementById('mediaTitleInput')?.value.trim() || file.name;
+  const category = document.getElementById('mediaCategorySelect')?.value || 'worship';
+  const description = document.getElementById('mediaDescInput')?.value.trim() || '';
+
+  try {
+    let newItem = null;
+    try {
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('category', category);
+      formData.append('description', description);
+      formData.append('file', file);
+      newItem = await request('/api/gallery', {
+        method: 'POST',
+        body: formData,
+      });
+    } catch {
+      // Offline / Live Server fallback: Convert file to Base64 data URL
+      const dataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+      newItem = {
+        id: Date.now(),
+        title,
+        category,
+        description,
+        image_url: dataUrl
+      };
+    }
+
+    if (newItem) {
+      galleryItems.unshift(newItem);
+      saveLocalGallery(galleryItems);
+      renderMediaGrid();
+      updateGalleryCount();
+      mediaUploadDialog?.close();
+      showToast('ছবি সফলভাবে আপলোড ও গ্যালারিতে যুক্ত হয়েছে!');
+    }
+  } catch (err) {
+    if (mediaFormError) {
+      mediaFormError.textContent = err.message || 'ছবি আপলোড সম্পন্ন করা যায়নি।';
+      mediaFormError.hidden = false;
+    }
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
   }
 });
 

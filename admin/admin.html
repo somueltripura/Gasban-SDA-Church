@@ -167,7 +167,7 @@
 
           <!-- User Profile -->
           <div class="user-profile-widget">
-            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="../assets/images/pastor-elder.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%23183D2C%22/><text x=%2240%22 y=%2253%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22%23FAF4E8%22>✝</text></svg>';" alt="Admin Avatar">
+            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="../assets/images/pastor.png" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%23183D2C%22/><text x=%2240%22 y=%2253%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22%23FAF4E8%22>✝</text></svg>';" alt="Admin Avatar">
             <div class="user-info">
               <span class="user-name">Admin User <i class="fa-solid fa-angle-down" style="font-size:11px; margin-left:3px; color:var(--text-muted);" aria-hidden="true"></i></span>
               <span id="moderatorEmail" class="moderator-email">admin@gasban.church</span>
@@ -684,40 +684,13 @@
                 <h2>Media / Image Library</h2>
                 <p class="muted">চার্চের ওয়েবসাইট ও ফটো গ্যালারির ছবি আপলোড ও ম্যানেজ করুন।</p>
               </div>
-              <button class="button button-primary" type="button" onclick="showToast('ছবি আপলোড উইন্ডো...');">
-                <i class="fa-solid fa-upload"></i> ছবি আপলোড
+              <button id="openMediaDialogBtn" class="button button-primary" type="button">
+                <i class="fa-solid fa-cloud-arrow-up"></i> ছবি আপলোড
               </button>
             </div>
             <div style="padding: 24px;">
-              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;">
-                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
-                  <img src="../assets/images/hero-church.jpg" alt="Hero Church" style="width: 100%; height: 120px; object-fit: cover;">
-                  <div style="padding: 10px; font-size: 11px;">
-                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">hero-church.jpg</strong>
-                    <span style="color: var(--text-muted);">Main Sanctuary</span>
-                  </div>
-                </div>
-                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
-                  <img src="../assets/images/sabbath-worship.jpg" alt="Sabbath Worship" style="width: 100%; height: 120px; object-fit: cover;">
-                  <div style="padding: 10px; font-size: 11px;">
-                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">sabbath-worship.jpg</strong>
-                    <span style="color: var(--text-muted);">Worship Hall</span>
-                  </div>
-                </div>
-                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
-                  <img src="../assets/images/youth-ministry.jpg" alt="Youth Ministry" style="width: 100%; height: 120px; object-fit: cover;">
-                  <div style="padding: 10px; font-size: 11px;">
-                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">youth-ministry.jpg</strong>
-                    <span style="color: var(--text-muted);">AY Program</span>
-                  </div>
-                </div>
-                <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;">
-                  <img src="../assets/images/children-ministry.jpg" alt="Children Ministry" style="width: 100%; height: 120px; object-fit: cover;">
-                  <div style="padding: 10px; font-size: 11px;">
-                    <strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">children-ministry.jpg</strong>
-                    <span style="color: var(--text-muted);">Sabbath School</span>
-                  </div>
-                </div>
+              <div id="mediaGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;">
+                <!-- Populated dynamically by admin.js -->
               </div>
             </div>
           </div>
@@ -957,6 +930,56 @@
       <div class="dialog-actions">
         <button id="cancelDialogButton" class="button button-secondary" type="button">বাতিল</button>
         <button id="saveMemberButton" class="button button-primary" type="submit">সেভ করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ========================================================================
+       3.1 Media Upload Dialog (Modal)
+       ======================================================================== -->
+  <dialog id="mediaUploadDialog" class="member-dialog">
+    <form id="mediaUploadForm" class="dialog-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">মিডিয়া ও গ্যালারি</p>
+          <h2>নতুন ছবি আপলোড</h2>
+        </div>
+        <button id="closeMediaDialogBtn" class="icon-button" type="button" aria-label="বন্ধ করুন">×</button>
+      </div>
+
+      <div class="form-grid">
+        <label class="full-width upload-label">কম্পিউটার/ডেস্কটপ থেকে ছবি নির্বাচন করুন <span>*</span>
+          <input id="mediaFileInput" name="file" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <small>JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</small>
+        </label>
+        
+        <div id="mediaPhotoPreview" class="photo-preview full-width" hidden></div>
+
+        <label class="full-width">ছবির শিরোনাম (Title) <span>*</span>
+          <input id="mediaTitleInput" name="title" required maxlength="120" placeholder="যেমন: সাবাথ সকালের যৌথ আরাধনা">
+        </label>
+
+        <label>গ্যালারি ক্যাটাগরি <span>*</span>
+          <select id="mediaCategorySelect" name="category" required>
+            <option value="worship">উপাসনা ও আরাধনা (Worship)</option>
+            <option value="baptism">পবিত্র বাপ্তিস্ম (Baptism)</option>
+            <option value="youth">যুব সংঘ ও ক্যাম্প (Youth)</option>
+            <option value="children">শিশু সাবাথ স্কুল (Children)</option>
+          </select>
+        </label>
+
+        <label>উপ-শিরোনাম / বিবরণ (Subtitle)
+          <input id="mediaDescInput" name="description" maxlength="150" placeholder="যেমন: শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত">
+        </label>
+      </div>
+
+      <p id="mediaFormError" class="form-error" role="alert" hidden></p>
+      
+      <div class="dialog-actions">
+        <button id="cancelMediaDialogBtn" class="button button-secondary" type="button">বাতিল</button>
+        <button id="saveMediaButton" class="button button-primary" type="submit">
+          <i class="fa-solid fa-cloud-arrow-up"></i> আপলোড করুন
+        </button>
       </div>
     </form>
   </dialog>
