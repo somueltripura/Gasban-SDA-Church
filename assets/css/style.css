@@ -323,29 +323,37 @@ h1, h2, h3, h4, h5, h6 {
 .top-logo{
   width: 46px;
   height: 46px;
-  background: linear-gradient(135deg, var(--primary) 0%, #0F2319 100%);
-  color: var(--accent-gold);
-  border-radius: 25px;
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 50%;
   align-items: center;
   justify-content: center;
   display: flex;
-  border: 1px solid orange;
-  font-size: 1.5rem;
+  border: 1.5px solid var(--accent-gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   flex-shrink: 0;
+  overflow: hidden;
+}
+.top-logo img,
+.brand-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
 }
 .brand-emblem {
   width: 46px;
   height: 46px;
-  background: linear-gradient(135deg, var(--primary) 0%, #0F2319 100%);
-  color: var(--accent-gold);
-  border-radius: 25px;
+  background: #ffffff;
+  padding: 3px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
   box-shadow: 0 4px 12px rgba(28, 59, 43, 0.2);
-  border: 1px solid rgba(190, 209, 199, 0.12);
+  border: 1.5px solid var(--accent-gold);
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .brand-text h1 {

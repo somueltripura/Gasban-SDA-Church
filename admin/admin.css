@@ -69,23 +69,100 @@ button, a {
 }
 
 /* ==========================================================================
-   Login Screen (Restored to Original Design)
+   Login Screen (Cyber Mesh Animated Background)
    ========================================================================== */
 .login-layout {
+  position: relative;
   display: grid;
   min-height: 100vh;
+  min-height: 100dvh;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 15% 15%, #e6efe8, transparent 34%), #f5f7f5;
+  overflow: hidden;
+  background-color: #07151c;
+}
+
+/* Layer 1: Hardware-Accelerated Smooth Mesh Pan & Scale */
+.login-layout::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  background: url("login-bg.jpg") center center / cover no-repeat;
+  will-change: transform;
+  transform: scale(1.04) translate3d(0, 0, 0);
+  animation: loginBgMotion 24s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Layer 2: Ambient Glowing Pulse & Atmospheric Depth */
+.login-layout::after {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(45, 212, 191, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 40%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(20, 83, 45, 0.35) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(6, 20, 27, 0.42) 0%, rgba(3, 11, 15, 0.74) 100%);
+  will-change: opacity, transform;
+  transform: translate3d(0, 0, 0);
+  animation: loginGlowPulse 10s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes loginBgMotion {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  33% {
+    transform: scale(1.08) translate3d(-1.5%, 1%, 0);
+  }
+  66% {
+    transform: scale(1.05) translate3d(1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-0.8%, -1.2%, 0);
+  }
+}
+
+@keyframes loginGlowPulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04) translate3d(1%, -1%, 0);
+  }
+  100% {
+    opacity: 0.65;
+    transform: scale(1.02) translate3d(-1%, 1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-layout::before,
+  .login-layout::after {
+    animation: none;
+    transform: none;
+  }
 }
 
 .login-card {
+  position: relative;
+  z-index: 2;
   width: min(100%, 440px);
   padding: 38px;
-  border: 1px solid #e5e9e5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 22px;
   background: #ffffff;
-  box-shadow: 0 24px 70px #18332312;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
 }
 
 .brand {
@@ -97,14 +174,24 @@ button, a {
 }
 
 .brand-mark {
-  display: grid;
+  display: flex;
   width: 44px;
   height: 44px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   border-radius: 13px;
-  background: #1c3b2b;
-  color: #f1c965;
-  font-size: 24px;
+  background: #ffffff;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e4ebe6;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand strong, .brand small {
@@ -227,10 +314,10 @@ button, a {
   display: flex;
   width: 260px;
   flex-direction: column;
-  background: linear-gradient(180deg, #132f22 0%, #183D2C 60%, #153325 100%);
+  background: linear-gradient(180deg, #0e291b 0%, #163828 55%, #10291d 100%);
   color: #fff;
   overflow-y: auto;
-  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 2px 0 24px rgba(0, 0, 0, 0.2);
   transition: transform .25s ease;
 }
 
@@ -243,49 +330,70 @@ button, a {
 }
 
 .sidebar-header {
-  padding: 24px 20px 18px;
+  padding: 32px 18px 20px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .sidebar-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   text-decoration: none;
-  color: #fff;
+  gap: 10px;
 }
 
 .sidebar-brand-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--gold);
-  font-size: 22px;
-  border: 1px solid rgba(220, 165, 42, 0.35);
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 14px rgba(220, 165, 42, 0.4));
+  flex-shrink: 0;
+}
+
+.sidebar-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sidebar-brand-info {
+  text-align: center;
 }
 
 .sidebar-brand-info h2 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
   letter-spacing: .02em;
   color: #ffffff;
 }
 
 .sidebar-brand-info span {
+  display: block;
+  margin-top: 5px;
   font-size: 11px;
-  color: var(--gold);
-  letter-spacing: .04em;
+  color: #b7cbbf;
+  letter-spacing: .06em;
   font-weight: 500;
 }
 
 .sidebar-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
   color: #fff;
   background: transparent;
   border: none;
@@ -295,19 +403,19 @@ button, a {
 }
 
 .side-nav {
-  padding: 16px 14px;
+  padding: 18px 14px 10px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   flex: 1;
 }
 
 .nav-group-title {
   margin: 18px 10px 8px;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: .12em;
-  color: #8da998;
+  letter-spacing: .1em;
+  color: #e5b342;
   text-transform: uppercase;
 }
 
@@ -315,11 +423,11 @@ button, a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  color: #d1ded6;
+  padding: 11px 16px;
+  border-radius: 12px;
+  color: #edf5f0;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   border: none;
   background: transparent;
@@ -333,7 +441,7 @@ button, a {
   width: 20px;
   font-size: 15px;
   text-align: center;
-  color: #9db5a7;
+  color: #ffffff;
   transition: color .2s;
 }
 
@@ -348,10 +456,11 @@ button, a {
 
 /* Active Dashboard & Link styling matching reference */
 .side-link.active {
-  background: var(--gold) !important;
+  background: #f59e0b !important;
   color: #12291e !important;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(220, 165, 42, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
 }
 
 .side-link.active i, .side-link.active .nav-icon {
@@ -374,26 +483,19 @@ button, a {
 
 /* Sidebar Footer (Silhouette & Motto) */
 .sidebar-footer {
-  padding: 18px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  text-align: center;
+  margin-top: auto;
+  padding: 0;
   position: relative;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.12);
+  background: transparent;
+  line-height: 0;
 }
 
-.sidebar-footer-svg {
-  opacity: 0.18;
-  margin-bottom: 6px;
-}
-
-.sidebar-motto {
-  margin: 0;
-  font-size: 13px;
-  font-style: italic;
-  font-family: Georgia, serif;
-  color: #c9dbd1;
-  letter-spacing: .03em;
+.sidebar-scenic-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 .sidebar-backdrop {
