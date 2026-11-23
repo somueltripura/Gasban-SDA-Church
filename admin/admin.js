@@ -73,6 +73,8 @@ function showAdmin(email) {
   adminApp.hidden = false;
   const modEl = document.getElementById('moderatorEmail');
   if (modEl) modEl.textContent = email;
+  const drawerModEl = document.getElementById('drawerModeratorEmail');
+  if (drawerModEl) drawerModEl.textContent = email;
 }
 
 function showToast(message) {
@@ -375,11 +377,39 @@ const openSidebar = () => {
   if (backdrop) backdrop.classList.add('open');
 };
 
+// Profile Drawer Toggling (Slide-over popup view from Right on small devices)
+const closeProfileDrawer = () => {
+  const drawer = document.getElementById('profileDrawer');
+  if (drawer) {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+  const trigger = document.getElementById('userProfileBtn');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  const backdrop = document.getElementById('profileDrawerBackdrop');
+  if (backdrop) backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+};
+
+const openProfileDrawer = () => {
+  const drawer = document.getElementById('profileDrawer');
+  if (drawer) {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+  }
+  const trigger = document.getElementById('userProfileBtn');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  const backdrop = document.getElementById('profileDrawerBackdrop');
+  if (backdrop) backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+};
+
 document.getElementById('sidebarToggle')?.addEventListener('click', () => {
   const sidebar = document.getElementById('sidebar');
   if (sidebar?.classList.contains('open')) {
     closeSidebar();
   } else {
+    closeProfileDrawer();
     openSidebar();
   }
 });
@@ -393,12 +423,46 @@ document.getElementById('sidebarBackdrop')?.addEventListener('click', () => {
   closeSidebar();
 });
 
+// User Profile Button (Opens right slide-over popup drawer)
+document.getElementById('userProfileBtn')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const drawer = document.getElementById('profileDrawer');
+  if (drawer?.classList.contains('open')) {
+    closeProfileDrawer();
+  } else {
+    closeSidebar();
+    openProfileDrawer();
+  }
+});
+
+// Profile Drawer Close button & backdrop
+document.getElementById('profileDrawerClose')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeProfileDrawer();
+});
+
+document.getElementById('profileDrawerBackdrop')?.addEventListener('click', () => {
+  closeProfileDrawer();
+});
+
+// ESC key closes both drawers
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeSidebar();
+    closeProfileDrawer();
+  }
+});
+
 // ==========================================================================
 // SPA Navigation & Section Switching
 // ==========================================================================
 function switchSection(sectionName) {
   // Update sidebar active link
   document.querySelectorAll('.side-link[data-section]').forEach(item => {
+    item.classList.toggle('active', item.dataset.section === sectionName);
+  });
+  // Update drawer active link
+  document.querySelectorAll('.drawer-link[data-section]').forEach(item => {
     item.classList.toggle('active', item.dataset.section === sectionName);
   });
 
@@ -414,9 +478,10 @@ function switchSection(sectionName) {
     targetView.hidden = false;
   }
 
-  // Auto close mobile drawer
+  // Auto close mobile drawers
   if (window.innerWidth <= 900) {
     closeSidebar();
+    closeProfileDrawer();
   }
 }
 
@@ -465,6 +530,54 @@ document.getElementById('globalSearchInput')?.addEventListener('input', (e) => {
       switchSection('members');
       memberSearch.value = val.replace('member:', '').trim();
       renderMembers();
+    }
+  }
+});
+
+// Drawer Navigation Links (Mobile / Small Screen Drawer)
+document.querySelectorAll('.drawer-link[data-section]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const section = link.dataset.section;
+    if (section) {
+      e.preventDefault();
+      switchSection(section);
+      window.location.hash = section;
+      closeProfileDrawer();
+    }
+  });
+});
+
+// Drawer Search input handler
+document.getElementById('drawerSearchInput')?.addEventListener('input', (e) => {
+  const val = e.target.value.trim().toLowerCase();
+  const globalInput = document.getElementById('globalSearchInput');
+  if (globalInput) {
+    globalInput.value = val;
+  }
+  if (val.length > 1) {
+    const memberSearch = document.getElementById('memberSearch');
+    if (memberSearch && (val.startsWith('member:') || val.length >= 3)) {
+      switchSection('members');
+      memberSearch.value = val.replace('member:', '').trim();
+      renderMembers();
+    }
+  }
+});
+
+// Drawer Logout Button
+document.getElementById('drawerLogoutBtn')?.addEventListener('click', async () => {
+  closeProfileDrawer();
+  const logoutBtn = document.getElementById('logoutButton');
+  if (logoutBtn) {
+    logoutBtn.click();
+  } else {
+    try {
+      await request('/api/auth/logout', { method: 'POST' });
+    } catch (error) {
+      if (csrfToken) showToast(error.message);
+    } finally {
+      sessionStorage.removeItem('gasban_auth_token');
+      showLogin();
     }
   }
 });

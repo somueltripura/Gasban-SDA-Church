@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <link rel="icon" type="image/png" href="church-logo.png">
-  <link rel="stylesheet" href="admin.css?v=20261123_v6">
-  <script src="admin.js?v=20261123_v7" defer></script>
+  <link rel="stylesheet" href="admin.css?v=20261124_v8">
+  <script src="admin.js?v=20261124_v8" defer></script>
 </head>
 <body>
 
@@ -141,6 +141,91 @@
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop mobile-only" aria-hidden="true"></div>
 
+    
+    <!-- Right Profile / Quick Menu Drawer (Slides in from Right on Mobile/Small devices) -->
+    <aside id="profileDrawer" class="profile-drawer" aria-label="ইউজার মেনু">
+      <div class="drawer-header">
+        <div class="drawer-header-title">
+          <i class="fa-solid fa-user-gear"></i>
+          <span>ইউজার মেনু ও সেটিংস</span>
+        </div>
+        <button id="profileDrawerClose" class="icon-button" type="button" aria-label="মেনু বন্ধ করুন">✕</button>
+      </div>
+
+      <div class="drawer-content">
+        <!-- User Profile Card -->
+        <div class="drawer-profile-card">
+          <img class="drawer-avatar" src="user-avatar.png" onerror="this.onerror=null; this.src='../assets/images/user-avatar.png';" alt="Admin Avatar">
+          <div class="drawer-user-meta">
+            <h3 class="drawer-user-name">Admin User</h3>
+            <span id="drawerModeratorEmail" class="drawer-user-email">admin@gasban.church</span>
+            <span class="drawer-user-badge">Moderator</span>
+          </div>
+        </div>
+
+        <!-- Search in Drawer -->
+        <div class="drawer-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="drawerSearchInput" placeholder="Search in admin..." aria-label="সার্চ করুন">
+        </div>
+
+        <!-- Notification Card in Drawer -->
+        <div class="drawer-notification-item">
+          <div class="drawer-notif-icon">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge">2</span>
+          </div>
+          <div class="drawer-notif-text">
+            <strong>নোটিফিকেশন</strong>
+            <small>২টি নতুন সিস্টেম আপডেট রয়েছে</small>
+          </div>
+        </div>
+
+        <!-- Menu Navigation List -->
+        <div class="drawer-menu-list">
+          <p class="drawer-list-title">দ্রুত নেভিগেশন</p>
+          
+          <a class="drawer-link" href="#dashboard" data-section="dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span>ড্যাশবোর্ড (Dashboard)</span>
+          </a>
+
+          <a class="drawer-link" href="#members" data-section="members">
+            <i class="fa-solid fa-users"></i>
+            <span>সদস্য তালিকা (Members)</span>
+          </a>
+
+          <a class="drawer-link" href="#media" data-section="media">
+            <i class="fa-solid fa-images"></i>
+            <span>মিডিয়া লাইব্রেরি (Media)</span>
+          </a>
+
+          <a class="drawer-link" href="#events" data-section="events">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>ইভেন্টস (Events)</span>
+          </a>
+
+          <a class="drawer-link" href="#settings" data-section="settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>ওয়েবসাইট সেটিংস</span>
+          </a>
+
+          <a class="drawer-link" href="/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>মূল ওয়েবসাইট দেখুন</span>
+          </a>
+
+          <button id="drawerLogoutBtn" class="drawer-link drawer-logout" type="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>লগআউট (Logout)</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Profile Drawer Backdrop -->
+    <div id="profileDrawerBackdrop" class="profile-drawer-backdrop" aria-hidden="true"></div>
+
     <!-- Main Workspace -->
     <section class="workspace">
       
@@ -165,9 +250,9 @@
             <span class="notification-badge">2</span>
           </button>
 
-          <!-- User Profile -->
-          <div class="user-profile-widget">
-            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="../assets/images/pastor.png" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%23183D2C%22/><text x=%2240%22 y=%2253%22 text-anchor=%22middle%22 font-size=%2236%22 fill=%22%23FAF4E8%22>✝</text></svg>';" alt="Admin Avatar">
+          <!-- User Profile Trigger -->
+          <div id="userProfileBtn" class="user-profile-widget" role="button" tabindex="0" aria-label="প্রোফাইল মেনু খুলুন" aria-expanded="false">
+            <img class="user-avatar" width="36" height="36" style="width:36px; height:36px; min-width:36px; min-height:36px; max-width:36px; max-height:36px; border-radius:50%; object-fit:cover;" src="user-avatar.png" onerror="this.onerror=null; this.src='../assets/images/user-avatar.png';" alt="Admin Avatar">
             <div class="user-info">
               <span class="user-name">Admin User <i class="fa-solid fa-angle-down" style="font-size:11px; margin-left:3px; color:var(--text-muted);" aria-hidden="true"></i></span>
               <span id="moderatorEmail" class="moderator-email">admin@gasban.church</span>
