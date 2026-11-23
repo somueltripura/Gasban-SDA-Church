@@ -35,7 +35,7 @@
   }
 
   handle {
-    root * /srv/frontend
+    root * /srv
     file_server
   }
 }

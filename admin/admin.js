@@ -180,6 +180,10 @@ async function loadDashboard() {
     if (catEl) catEl.textContent = stats.categories;
     renderMembers();
   } catch (error) {
+    // If backend is not available (e.g. Live Server port 5500 or file://), keep mockup data intact
+    if (window.location.port === '5500' || window.location.protocol === 'file:') {
+      return;
+    }
     if (loadError) {
       loadError.textContent = error.message;
       loadError.hidden = false;
@@ -274,6 +278,14 @@ loginForm.addEventListener('submit', async event => {
     loginForm.reset();
     await loadDashboard();
   } catch (error) {
+    // If running on VS Code Live Server (port 5500) or static file, allow seamless preview
+    const isLiveServerOrStatic = window.location.port === '5500' || window.location.protocol === 'file:';
+    if (isLiveServerOrStatic) {
+      showAdmin(loginForm.elements.email.value || 'admin@gasban.church');
+      loginForm.reset();
+      showToast('ডেমো প্রিভিউ মোড সক্রিয় হয়েছে (Port 5500)');
+      return;
+    }
     loginError.textContent = error.message;
     loginError.hidden = false;
   } finally {
