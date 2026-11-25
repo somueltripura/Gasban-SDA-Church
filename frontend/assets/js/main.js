@@ -25,7 +25,7 @@ const I18N_DICTIONARY = {
 
     // Navigation
     "nav.home": "হোম",
-    "nav.about": 'আমাদের সম্পর্কে <span class="dropdown-arrow">▾</span>',
+    "nav.about": 'আমাদের সম্পর্কে <span class="dropdown-arrow"></span>',
     "nav.about.history": "আমাদের ইতিহাস (Our History)",
     "nav.about.beliefs": "বিশ্বাস ও মতবাদ - এসডিএ মূল বিশ্বাস",
     "nav.about.leadership": "নেতৃত্ব ও পালকবর্গ",
