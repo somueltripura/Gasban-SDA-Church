@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin/admin.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin/admin.html"
+    },
+    {
+      "source": "/admin-panel",
+      "destination": "/admin/admin.html"
+    },
+    {
+      "source": "/admin-panel/",
+      "destination": "/admin/admin.html"
+    }
+  ]
+}

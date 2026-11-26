@@ -22,7 +22,7 @@
   redir /admin-panel/ /admin/admin.html 308
   redir /admin-panel/* /admin/{path} 308
 
-  @private path /.git* /.env* /.gitignore /docker-compose.yml* /Caddyfile* /backend* /start-server.bat*
+  @private path /.git* /.env* /.gitignore /.vercel* /vercel.json* /docker-compose.yml* /Caddyfile* /backend* /start-server.bat*
   handle @private {
     respond "Not found" 404
   }
