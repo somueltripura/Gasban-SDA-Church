@@ -229,7 +229,7 @@ const I18N_DICTIONARY = {
     "footer.beliefs.title": "আমাদের মূল বিশ্বাস",
     "footer.beliefs.quote": "“যাঁহারা ঈশ্বরের আজ্ঞা ও যীশুর বিশ্বাস পালন করে, তাহাদের ধৈর্য্য এই স্থানে।”<br><span style=\"color: #F1C965; font-size: 0.8rem;\">— প্রকাশিত বাক্য ১৪:১২</span>",
     "footer.beliefs.sub": "Seventh-day Adventist World Church এর অংশ হিসেবে আমরা সমগ্র বিশ্বে সুসমাচার প্রচারের সহযাত্রী।",
-    "footer.copy": "© 2026 Gasban SDA Church. Design & Development: <a href=\"https://www.facebook.com/somuel22\" target=\"_blank\">Code by Somu</a>.",
+    "footer.copy": "© 2026 Gasban SDA Church. Design & Development: <a href=\"https://www.facebook.com/somuel22\" target=\"_blank\">Coding with Somu</a>.",
     "footer.motto": "পবিত্র সাব্বাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক",
 
     // Toast & Alerts
