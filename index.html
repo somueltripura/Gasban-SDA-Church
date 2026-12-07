@@ -235,7 +235,23 @@
          ৩. হিরো সেকশন (Hero Section with Background Image & Welcome Message)
          ====================================================================== -->
     <section class="hero-section" id="home">
-      <div class="hero-overlay-particles"></div>
+      <div class="hero-media-wrap">
+        <!-- ব্যাকগ্রাউন্ড ইভেন্ট স্লাইডশো (নতুন ইভেন্টের ছবি যোগ বা পরিবর্তন করতে এখানে .hero-slide যোগ/আপডেট করুন) -->
+        <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true">
+          <div class="hero-slide active" style="background-image: url('assets/images/hero-church.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/christmast\ banner.png');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/sabbath\ day\ 2.png');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/women\ ministry.png');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/sabbath\ day\ 3.png');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/children\ ministry.png');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/baptism-river.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('assets/images/sabbath-worship.png');"></div>
+        </div>
+        <div class="hero-bg-overlay" aria-hidden="true"></div>
+        <div class="hero-overlay-particles" aria-hidden="true"></div>
+        <!-- স্লাইডশো কন্ট্রোল (ডটস ইন্ডিকেটর) -->
+        <div class="hero-slide-dots" id="heroSlideDots" role="tablist" aria-label="হিরো স্লাইড ইন্ডিকেটর"></div>
+      </div>
       <div class="container">
         <div class="hero-content">
           <div class="hero-pill">
@@ -460,7 +476,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-image-wrapper">
-            <img src="assets/images/sabbath-worship.jpg" alt="গাছবান এসডিএ চার্চের উপাসনা ও মণ্ডলী" class="about-main-img" loading="lazy">
+            <img src="assets/images/sabbath-worship.png" alt="গাছবান এসডিএ চার্চের উপাসনা ও মণ্ডলী" class="about-main-img" loading="lazy">
             <div class="about-floating-card">
               <span class="about-exp-num">২৫+</span>
               <div class="about-exp-text" data-i18n="about.exp.text">
@@ -548,7 +564,7 @@
 
             <div class="leader-card">
               <div class="leader-img-box">
-                <img src="assets/images/sabbath-worship.jpg" alt="মণ্ডলীর প্রবীণবর্গ" loading="lazy">
+                <img src="assets/images/sabbath day 3.png" alt="মণ্ডলীর প্রবীণবর্গ" loading="lazy">
               </div>
               <div class="leader-info">
                 <h4 data-i18n="leader2.name">হেড এল্ডার ও কমিটি</h4>
@@ -615,7 +631,7 @@
           <!-- Ministry 2: Children -->
           <article class="ministry-card" id="ministry-children">
             <div class="ministry-thumb">
-              <img src="assets/images/children-ministry.jpg" alt="শিশু ও কিশোর সাবাথ স্কুল" loading="lazy">
+              <img src="assets/images/children ministry.png" alt="শিশু ও কিশোর সাবাথ স্কুল" loading="lazy">
               <span class="ministry-badge">Children Ministry</span>
             </div>
             <div class="ministry-body">
@@ -634,7 +650,7 @@
           <!-- Ministry 3: Women's Ministry -->
           <article class="ministry-card" id="ministry-women">
             <div class="ministry-thumb">
-              <img src="assets/images/sabbath-worship.jpg" alt="নারী সংঘ ও পারিবারিক পরিচর্যা" loading="lazy">
+              <img src="assets/images/women ministry.png" alt="নারী সংঘ ও পারিবারিক পরিচর্যা" loading="lazy">
               <span class="ministry-badge">Women's Ministry</span>
             </div>
             <div class="ministry-body">
@@ -672,7 +688,7 @@
           <!-- Ministry 5: Health & Community Service -->
           <article class="ministry-card" id="ministry-community">
             <div class="ministry-thumb">
-              <img src="assets/images/hero-church.jpg" alt="স্বাস্থ্য ও গ্রামীণ সমাজকল্যাণ" loading="lazy">
+              <img src="assets/images/health ministry.png" alt="স্বাস্থ্য ও গ্রামীণ সমাজকল্যাণ" loading="lazy">
               <span class="ministry-badge">Health Ministry</span>
             </div>
             <div class="ministry-body">
@@ -729,12 +745,12 @@
           <div class="live-player-container">
             <!-- Main Video Embed Screen -->
             <div class="player-main" id="playerFrameContainer">
-              <img src="assets/images/sabbath-worship.jpg" alt="গাছবান এসডিএ লাইভ প্লেয়ার প্রিভিউ" class="player-placeholder-img">
+              <img src="assets/images/sabbath-worship.png" alt="গাছবান এসডিএ লাইভ প্লেয়ার প্রিভিউ" class="player-placeholder-img">
               <div class="player-overlay">
                 <button class="play-circle-btn" id="playMainVideoBtn" aria-label="লাইভ স্ট্রিম চালু করুন" title="লাইভ স্ট্রিম চালু করুন">
                   ▶
                 </button>
-                <h3 id="playerVideoTitle" style="font-size: 1.3rem; margin-bottom: 0.3rem;" data-i18n="live.video.title">সাবাথ সকালের প্রধান আরাধনা ও বাক্য প্রচার</h3>
+                <h3 id="playerVideoTitle" style="font-size: 1.3rem; color:rgb(224, 234, 234); margin-bottom: 0.3rem;" data-i18n="live.video.title">সাবাথ সকালের প্রধান আরাধনা ও বাক্য প্রচার</h3>
                 <span id="playerVideoSpeaker" style="font-size: 0.9rem; color: #F1C965;" data-i18n="live.video.speaker">বক্তা: চার্চ পালক | গাছবান মণ্ডলী</span>
               </div>
             </div>
@@ -812,6 +828,7 @@
           <button class="filter-btn" data-filter="baptism" data-i18n="gallery.filter.baptism">পবিত্র বাপ্তিস্ম</button>
           <button class="filter-btn" data-filter="youth" data-i18n="gallery.filter.youth">যুব সংঘ ও ক্যাম্প</button>
           <button class="filter-btn" data-filter="children" data-i18n="gallery.filter.children">শিশু সাবাথ স্কুল</button>
+          <button class="filter-btn" data-filter="events">বিশেষ অনুষ্ঠান ও বড়দিন</button>
         </div>
 
         <!-- Gallery Grid -->
@@ -828,7 +845,7 @@
 
           <!-- Item 2: Sabbath Morning Worship -->
           <div class="gallery-item" data-category="worship">
-            <img src="assets/images/sabbath-worship.jpg" alt="সাবাথ প্রভাতে সমবেত আরাধনা" loading="lazy">
+            <img src="assets/images/sabbath-worship.png" alt="সাবাথ প্রভাতে সমবেত আরাধনা" loading="lazy">
             <div class="gallery-item-overlay">
               <h4>সাবাথ সকালের যৌথ আরাধনা</h4>
               <span>শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত</span>
@@ -839,7 +856,7 @@
           <div class="gallery-item" data-category="baptism">
             <img src="assets/images/baptism-river.jpg" alt="পবিত্র পাহাড়ি নদীতে বাপ্তিস্ম অনুষ্ঠান" loading="lazy">
             <div class="gallery-item-overlay">
-              <h4>পাহাড়ি নদীতে পবিত্র বাপ্তিস্ম</h4>
+              <h4>পাহাড়ি চেঙ্গী নদীতে পবিত্র বাপ্তিস্ম</h4>
               <span>খ্রিস্টে নবজন্ম ও বিশ্বাসের অঙ্গীকার</span>
             </div>
           </div>
@@ -870,6 +887,48 @@
               <span>মমতাপূর্ণ খ্রিস্টীয় নেতৃত্ব</span>
             </div>
           </div>
+          <div class="gallery-item" data-category="worship">
+            <img src="assets/images/sabbath day.png" alt="পালকীয় শুভেচ্ছা ও বাইবেল আলোচনা" loading="lazy">
+            <div class="gallery-item-overlay">
+              <h4>সাবাথ সকালের যৌথ আরাধনা</h4>
+              <span>শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="worship">
+            <img src="assets/images/sabbath day 2.png" alt="পালকীয় শুভেচ্ছা ও বাইবেল আলোচনা" loading="lazy">
+           <div class="gallery-item-overlay">
+              <h4>সাবাথ সকালের যৌথ আরাধনা</h4>
+              <span>শাস্ত্র পাঠ ও প্রার্থনাময় মুহূর্ত</span>
+            </div>
+          </div>
+
+          <!-- Item 9: Christmas Nativity -->
+          <div class="gallery-item" data-category="events">
+            <img src="assets/images/christmas-nativity.jpg" alt="যীশু খ্রিস্টের জন্মদিন ও বড়দিনের পবিত্র দৃশ্য" loading="lazy">
+            <div class="gallery-item-overlay">
+              <h4>বড়দিনের পবিত্র নেটিভিটি</h4>
+              <span>শান্তির রাজকুমার যীশুর আগমন</span>
+            </div>
+          </div>
+
+          <!-- Item 10: Christmas Celebration -->
+          <div class="gallery-item" data-category="events">
+            <img src="assets/images/christmas-winter-village.jpg" alt="বড়দিনের আনন্দ ও উৎসবমুখর পরিবেশ" loading="lazy">
+            <div class="gallery-item-overlay">
+              <h4>বড়দিনের আনন্দ ও উৎসব</h4>
+              <span>ভালোবাসা, উপহার ও মিলনমেলা</span>
+            </div>
+          </div>
+
+          <!-- Item 11: Merry Christmas Greeting -->
+          <div class="gallery-item" data-category="events">
+            <img src="assets/images/christmas-greeting.jpg" alt="শুভ বড়দিনের শুভেচ্ছা বার্তা" loading="lazy">
+            <div class="gallery-item-overlay">
+              <h4>শুভ বড়দিনের শুভেচ্ছা</h4>
+              <span>ভালোবাসা, শান্তি ও আনন্দের বার্তা</span>
+            </div>
+          </div>
+
 
         </div>
       </div>

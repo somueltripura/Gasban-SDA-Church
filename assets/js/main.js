@@ -25,7 +25,7 @@ const I18N_DICTIONARY = {
 
     // Navigation
     "nav.home": "হোম",
-    "nav.about": 'আমাদের সম্পর্কে <span class="dropdown-arrow">▾</span>',
+    "nav.about": 'আমাদের সম্পর্কে <span class="dropdown-arrow"></span>',
     "nav.about.history": "আমাদের ইতিহাস (Our History)",
     "nav.about.beliefs": "বিশ্বাস ও মতবাদ - এসডিএ মূল বিশ্বাস",
     "nav.about.leadership": "নেতৃত্ব ও পালকবর্গ",
@@ -559,7 +559,10 @@ const BIBLE_VERSES = [
 
 // Document Ready Initialization
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Language Switcher (Bangla / English)
+  // 1. Hero Background Image Slideshow (initialize early so it always runs)
+  initHeroSlideshow();
+
+  // 2. Language Switcher (Bangla / English)
   initLanguageSwitcher();
 
   // 2. Dark/Light Theme Switcher
@@ -1155,6 +1158,86 @@ function initScrollFeatures() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+}
+
+/* ==========================================================================
+   12. Hero Background Image Slideshow
+   ========================================================================== */
+function initHeroSlideshow() {
+  const heroSection = document.querySelector('.hero-section');
+  const slides = Array.from(document.querySelectorAll('#heroSlideshow .hero-slide'));
+  const dotsContainer = document.getElementById('heroSlideDots');
+
+  if (!heroSection || slides.length === 0) return;
+
+  if (slides.length === 1) {
+    slides[0].classList.add('active');
+    if (dotsContainer) dotsContainer.style.display = 'none';
+    return;
+  }
+
+  let currentIndex = slides.findIndex(slide => slide.classList.contains('active'));
+  if (currentIndex < 0) currentIndex = 0;
+
+  let autoPlayTimer = null;
+  const intervalMs = 4500;
+
+  const dots = [];
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero-slide-dot' + (index === currentIndex ? ' active' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Slide ${index + 1}`);
+      dot.setAttribute('aria-selected', index === currentIndex ? 'true' : 'false');
+      dot.addEventListener('click', () => {
+        goToSlide(index);
+        restartAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+      dots.push(dot);
+    });
+  }
+
+  function goToSlide(targetIndex) {
+    const nextIndex = (targetIndex + slides.length) % slides.length;
+    if (nextIndex === currentIndex) return;
+
+    slides[currentIndex].classList.remove('active');
+    if (dots[currentIndex]) {
+      dots[currentIndex].classList.remove('active');
+      dots[currentIndex].setAttribute('aria-selected', 'false');
+    }
+
+    currentIndex = nextIndex;
+    slides[currentIndex].classList.add('active');
+    if (dots[currentIndex]) {
+      dots[currentIndex].classList.add('active');
+      dots[currentIndex].setAttribute('aria-selected', 'true');
+    }
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoPlayTimer = setInterval(() => {
+      goToSlide(currentIndex + 1);
+    }, intervalMs);
+  }
+
+  function stopAutoPlay() {
+    if (autoPlayTimer) {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  function restartAutoPlay() {
+    startAutoPlay();
+  }
+
+  startAutoPlay();
 }
 
 /* ==========================================================================
