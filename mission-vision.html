@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn" class="font-md" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base" content="">
+  <meta name="description" content="গাছবান সেভেন্থ-ডে অ্যাডভেন্টিস্ট চার্চের মিশন ও ভিশন।">
+  <meta name="author" content="Gasban Seventh-day Adventist Church">
+  <title>মিশন ও ভিশন | Gasban SDA Church</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/church-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="top-contact-info">
+        <span class="top-contact-item" data-i18n="util.location">📍 গাছবান, খাগড়াছড়ি সদর</span>
+        <span class="top-contact-item" data-i18n="util.phone">📞 +৮৮০ ১৭০০-০০০০০০</span>
+        <span class="top-contact-item">✉️ gasbansdachurch@gmail.com</span>
+      </div>
+      <div class="top-tools">
+        <div class="lang-switcher" title="ভাষা পরিবর্তন করুন / Change Language">
+          <button class="lang-btn active" data-lang="bn" aria-label="বাংলা ভাষা">বাংলা</button>
+          <button class="lang-btn" data-lang="en" aria-label="English Language">English</button>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="থিম পরিবর্তন করুন">
+          🌙 <span>ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html#home" class="brand-logo" aria-label="গাছবান এসডিএ চার্চ হোম">
+        <div class="top-logo hover:shadow-lg transition-all duration-300" aria-hidden="true">
+          <img src="assets/images/church-logo.png" alt="গাছবান এসডিএ চার্চ লোগো">
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="brand.title">গাছবান এসডিএ চার্চ</h1>
+          <span data-i18n="brand.subtitle">GASBAN SEVENTH-DAY ADVENTIST CHURCH</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="মূল মেনু">
+        <a href="index.html#home" class="nav-link" data-i18n="nav.home">হোম</a>
+        <div class="nav-dropdown">
+          <a href="index.html#about" class="nav-link dropdown-toggle active" data-i18n="nav.about">আমাদের সম্পর্কে</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="history.html" class="dropdown-item" data-i18n="nav.about.history">Our History</a></li>
+            <li><a href="index.html#about-beliefs" class="dropdown-item" data-i18n="nav.about.beliefs">Beliefs &amp; Doctrines - SDA Core Beliefs</a></li>
+            <li><a href="index.html#about-leadership" class="dropdown-item" data-i18n="nav.about.leadership">Leadership &amp; Pastors</a></li>
+            <li><a href="mission-vision.html" class="dropdown-item" data-i18n="nav.about.mission">Mission &amp; Vision</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <a href="index.html#worship" class="nav-link dropdown-toggle" data-i18n="nav.worship">উপাসনা ও সময়সূচী</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#worship-sabbath-school" class="dropdown-item" data-i18n="nav.worship.sabbath">শনিবারের শাবার স্কুল</a></li>
+            <li><a href="index.html#worship-divine-service" class="dropdown-item" data-i18n="nav.worship.divine">প্রধান আরাধনা</a></li>
+            <li><a href="index.html#worship-prayer" class="dropdown-item" data-i18n="nav.worship.prayer">সন্ধ্যা প্রার্থনা</a></li>
+            <li><a href="index.html#worship-communion" class="dropdown-item" data-i18n="nav.worship.communion">বিশেষ সেবা ও পবিত্র ভোজ</a></li>
+          </ul>
+        </div>
+        <div class="nav-dropdown">
+          <a href="index.html#ministries" class="nav-link dropdown-toggle" data-i18n="nav.ministries">কার্যক্রম ও সংঘ</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="member.html" class="dropdown-item" data-i18n="nav.church.member">মণ্ডলীর সদস্যবৃন্দ</a></li>
+            <li><a href="index.html#ministry-youth" class="dropdown-item" data-i18n="nav.ministries.youth">যুব সংঘ</a></li>
+            <li><a href="index.html#ministry-women" class="dropdown-item" data-i18n="nav.ministries.women">নারী সংঘ</a></li>
+            <li><a href="index.html#ministry-children" class="dropdown-item" data-i18n="nav.ministries.children">শিশু বিভাগ/Sabbath School</a></li>
+            <li><a href="index.html#ministry-music" class="dropdown-item" data-i18n="nav.ministries.music">সঙ্গীত ও কোরাস দল</a></li>
+            <li><a href="index.html#ministry-community" class="dropdown-item" data-i18n="nav.ministries.community">সমাজসেবা ও স্বাস্থ্য বিভাগ</a></li>
+          </ul>
+        </div>
+        <a href="index.html#live-stream" class="nav-link" data-i18n="nav.livestream">লাইভ স্ট্রিম</a>
+        <div class="nav-dropdown">
+          <a href="index.html#gallery" class="nav-link dropdown-toggle" data-i18n="nav.gallery">গ্যালারি</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.photo">ফটো গ্যালারি</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.video">ভিডিও গ্যালারি</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.events">Special Events &amp; Christmas</a></li>
+            <li><a href="index.html#gallery" class="dropdown-item" data-i18n="nav.gallery.baptism">Baptism Moments</a></li>
+          </ul>
+        </div>
+        <a href="index.html#prayer" class="nav-link" data-i18n="nav.prayer">প্রার্থনার আবেদন</a>
+        <div class="nav-dropdown">
+          <a href="index.html#contact" class="nav-link dropdown-toggle" data-i18n="nav.contact">যোগাযোগ</a>
+          <ul class="dropdown-menu hidden md:block">
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.leadership">নেতৃবৃন্দের সাথে যোগাযোগ</a></li>
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.location">চার্চের ঠিকানা ও ম্যাপ</a></li>
+            <li><a href="index.html#contact" class="dropdown-item" data-i18n="nav.contact.social">সোশ্যাল মিডিয়া পেজ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="text-center">
+          <div class="section-tag" data-i18n="mission.tag">
+            <span aria-hidden="true">🎯</span> আমাদের লক্ষ্য ও উদ্দেশ্য
+          </div>
+          <h2 class="section-title" data-i18n="mission.page.title">মিশন ও ভিশন</h2>
+          <p class="section-desc" data-i18n="mission.page.desc">
+            গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট চার্চের আত্মিক লক্ষ্য, উদ্দেশ্য এবং ভবিষ্যৎ দিকনির্দেশনা।
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <!-- Mission Card -->
+          <article class="countdown-card flex flex-col justify-between p-8">
+            <div>
+              <div class="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-2xl" style="background: var(--primary-surface); color: var(--primary);">
+                🕊️
+              </div>
+              <h3 class="mb-4 text-2xl font-bold" style="color: var(--text-primary);" data-i18n="mission.card.title">
+                আমাদের মিশন (Mission)
+              </h3>
+              <p class="text-justify leading-relaxed" style="color: var(--text-secondary); font-size: 1.05rem;" data-i18n="mission.card.text">
+                খাগড়াছড়ির গাছবান ও আশপাশের সকল মানুষের মাঝে পবিত্র বাইবেলের সত্য, যীশু খ্রিস্টের নিঃশর্ত ভালোবাসা ও তাঁর শীঘ্র দ্বিতীয় আগমনের আশার বাণী পৌঁছে দেওয়া এবং পবিত্র সাবাথ পালন ও সেবামূলক কাজের মাধ্যমে প্রতিটি পরিবারকে আত্মিকভাবে গড়ে তোলা।
+              </p>
+            </div>
+            <div class="mt-6 border-t pt-4" style="border-color: var(--border-color);">
+              <span class="text-sm font-semibold" style="color: var(--accent-gold);" data-i18n="mission.card.footer">
+                ✝️ সুসমাচার প্রচার ও পরিবার গঠন
+              </span>
+            </div>
+          </article>
+
+          <!-- Vision Card -->
+          <article class="countdown-card flex flex-col justify-between p-8">
+            <div>
+              <div class="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-2xl" style="background: var(--accent-gold-light); color: var(--accent-gold);">
+                ✨
+              </div>
+              <h3 class="mb-4 text-2xl font-bold" style="color: var(--text-primary);" data-i18n="vision.card.title">
+                আমাদের ভিশন (Vision)
+              </h3>
+              <p class="text-justify leading-relaxed" style="color: var(--text-secondary); font-size: 1.05rem;" data-i18n="vision.card.text">
+                এমন একটি প্রাণবন্ত, প্রার্থনাশীল ও খ্রিস্টকেন্দ্রিক মণ্ডলী গড়ে তোলা, যেখানে প্রতিটি মানুষ ঈশ্বরের অনুগ্রহে সুস্থ, শান্তিপূর্ণ ও পবিত্র জীবনযাপন করবে এবং প্রভু যীশুর আগমনের জন্য প্রস্তুত থাকবে।
+              </p>
+            </div>
+            <div class="mt-6 border-t pt-4" style="border-color: var(--border-color);">
+              <span class="text-sm font-semibold" style="color: var(--accent-gold);" data-i18n="vision.card.footer">
+                🙏 খ্রিস্টকেন্দ্রিক সুস্থ ও পবিত্র মণ্ডলী
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Scripture Banner -->
+        <div class="verse-card mt-8 p-8 text-center">
+          <p class="mx-auto max-w-3xl text-lg italic leading-relaxed" style="color: var(--text-primary);" data-i18n="mission.verse.text">
+            “অতএব তোমরা গিয়া সমুদয় জাতিকে শিষ্য কর; পিতার ও পুত্রের ও পবিত্র আত্মার নামে তাহাদিগকে বাপ্তাইজ কর; আমি তোমাদিগকে যাহা যাহা আজ্ঞা করিয়াছি, সে সমস্ত পালন করিতে তাহাদিগকে শিক্ষা দেও।”
+          </p>
+          <p class="mt-3 text-sm font-bold" style="color: var(--accent-gold);" data-i18n="mission.verse.ref">
+            — মথি ২৮:১৯-২০ (Matthew 28:19-20)
+          </p>
+        </div>
+
+        <div class="mission-actions mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="index.html#about" class="btn btn-gold" data-i18n="mission.btn.back">
+            ← হোমে ফিরে যান
+          </a>
+          <a href="index.html#contact" class="btn btn-gold" data-i18n="mission.btn.contact">
+            যোগাযোগ করুন →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem;">
+            <div class="brand-emblem" style="width: 38px; height: 38px;">
+              <img src="assets/images/church-logo.png" alt="গাছবান এসডিএ চার্চ লোগো">
+            </div>
+            <h3 style="margin: 0;" data-i18n="brand.title">গাছবান এসডিএ চার্চ</h3>
+          </div>
+          <p class="text-justify" data-i18n="footer.desc">
+            গাছবান সেভেন-ডে অ্যাডভেন্টিস্ট মণ্ডলী একটি আত্মিক ও সমাজকল্যাণমূলক পরিবার, যা মানুষের মাঝে পরিত্রাণের আনন্দ ও অনন্ত জীবনের আশা ছড়িয়ে দিচ্ছে।
+          </p>
+          <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" title="ফেসবুক পেজ" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="ইউটিউব চ্যানেল" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="ইন্সটাগ্রাম পেজ" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.links.title">প্রয়োজনীয় লিংক</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html#home" data-i18n="nav.home">হোম</a></li>
+            <li><a href="index.html#about" data-i18n="footer.links.about">আমাদের সম্পর্কে</a></li>
+            <li><a href="index.html#worship" data-i18n="nav.worship">উপাসনার সময়সূচী</a></li>
+            <li><a href="index.html#ministries" data-i18n="nav.ministries">কার্যক্রম ও সংঘসমূহ</a></li>
+            <li><a href="index.html#gallery" data-i18n="nav.gallery">ফটো ও ভিডিও গ্যালারি</a></li>
+            <li><a href="index.html#prayer" data-i18n="nav.prayer">প্রার্থনার আবেদন</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.hours.title">উপাসনার সময়</h4>
+          <div class="footer-hours-item" data-i18n="footer.hours.card1"><strong>সাব্বাথ স্কুল:</strong> শনিবার সকাল ৯:৩০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card2"><strong>প্রধান আরাধনা:</strong> শনিবার সকাল ১১:০০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card3"><strong>যুব সংঘ (AY):</strong> শনিবার বিকাল ৩:৩০</div>
+          <div class="footer-hours-item" data-i18n="footer.hours.card4"><strong>পারিবারিক প্রার্থনা:</strong> বুধবার সন্ধ্যা ৭:০০</div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.beliefs.title">আমাদের মূল বিশ্বাস</h4>
+          <p style="font-size: 0.88rem; color: #B9C7BE; line-height: 1.6; margin-bottom: 1rem;" data-i18n="footer.beliefs.quote">
+            “যাঁহারা ঈশ্বরের আজ্ঞা ও যীশুর বিশ্বাস পালন করে, তাহাদের ধৈর্য্য এই স্থানে।”
+            <br><span style="color: #F1C965; font-size: 0.8rem;">— প্রকাশিত বাক্য ১৪:১২</span>
+          </p>
+          <p style="font-size: 0.85rem; color: #8DA596;" data-i18n="footer.beliefs.sub">
+            Seventh-day Adventist World Church এর অংশ হিসেবে আমরা সমগ্র বিশ্বে সুসমাচার প্রচারের সহযাত্রী।
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footer.copy">
+          © 2026 Gasban Seventh-day Adventist Church | All rights reserved | Design &amp; Development: <a href="https://www.facebook.com/somuel22" target="_blank" rel="noopener">Coding with Somu</a>.
+        </div>
+        <div data-i18n="footer.motto">পবিত্র সাব্বাথ পালন করুন • ঈশ্বরের আশীর্বাদ আপনার সাথে থাকুক</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

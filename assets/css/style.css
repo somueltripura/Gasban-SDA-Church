@@ -545,6 +545,28 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 14px rgba(28, 59, 43, 0.25);
 }
 
+#about .btn-primary {
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+}
+
+#about .btn-primary:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] #about .btn-primary {
+  background: var(--bg-tertiary);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+[data-theme="dark"] #about .btn-primary:hover {
+  background: var(--accent-gold);
+  color: #17211B;
+}
+
 
 .btn-gold {
   background: linear-gradient(135deg, #E0A629 0%, #C99726 100%);
@@ -557,6 +579,21 @@ h1, h2, h3, h4, h5, h6 {
   color: #FFFFFF;
   transition: all .3s ease-in-out;
   box-shadow: var(--shadow-md);
+}
+
+.mission-actions .btn-gold {
+  border: 1.5px solid transparent;
+}
+
+.mission-actions .btn-gold:hover {
+  background: transparent;
+  border-color: var(--accent-gold);
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .mission-actions .btn-gold:hover {
+  color: var(--accent-gold);
 }
 
 
@@ -793,11 +830,11 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  /* border: 1.5px solid var(--border-color); */
   /* border-left: 4.5px solid var(--accent-gold); */
   border-radius: var(--radius-full);
   padding: 0.35rem 0.5rem;
-  box-shadow: 1px solid 0 8px 24px rgba(28, 59, 43, 0.08);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   transition: background-color var(--transition-normal), border-color var(--transition-normal);
 }
@@ -867,6 +904,42 @@ h1, h2, h3, h4, h5, h6 {
   }
   100% {
     transform: translateX(-100%);
+  }
+}
+
+.notice-box + .notice-box {
+  margin-top: 0.75rem;
+}
+
+.notice-box--christmas {
+  border-color: rgba(185, 28, 28, 0.25);
+}
+
+[data-theme="dark"] .notice-box--christmas {
+  border-color: rgba(220, 38, 38, 0.45);
+  border-left: 4.5px solid #DC2626;
+}
+
+.notice-label--christmas {
+  background: linear-gradient(135deg, #DC2626 0%, #15803D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(185, 28, 28, 0.3);
+}
+
+.notice-marquee-content--ltr {
+  position: relative;
+  padding-left: 0;
+  animation: noticeMarqueeLTR 28s linear infinite;
+}
+
+@keyframes noticeMarqueeLTR {
+  0% {
+    left: 0;
+    transform: translateX(-100%);
+  }
+  100% {
+    left: 100%;
+    transform: translateX(0);
   }
 }
 
@@ -2259,6 +2332,10 @@ textarea.form-control {
   .notice-marquee-content {
     font-size: 0.88rem;
     animation-duration: 25s;
+  }
+
+  .notice-marquee-content--ltr {
+    animation-duration: 22s;
   }
 
   /* .hero-cta-group {
